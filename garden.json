@@ -1744,6 +1744,93 @@
     "twoLeaves": false,
     "rot": 0.3403
    }
+  },
+  {
+   "n": 61,
+   "name": "Mark",
+   "by": "@Niknik_The_Purplewitch",
+   "day": 19,
+   "seed": "Mark#Ugy2LricflliFSQU01B4AaABAg",
+   "cid": "Ugy2LricflliFSQU01B4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "crocus",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "crocus",
+    "petal": "#A98BE8",
+    "petalDark": "rgb(145,115,190)",
+    "petalLight": "rgb(199,180,240)",
+    "center": "#FF7B00",
+    "stem": "#2C7048",
+    "height": 0.6039,
+    "head": 0.3024,
+    "petals": 6,
+    "lean": -0.026,
+    "phase": 2.8461,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 2.0392
+   }
+  },
+  {
+   "n": 62,
+   "name": "Kathy",
+   "by": "@JanetMack-h2j",
+   "day": 19,
+   "seed": "Kathy#Ugw__mrPDx5vgSMZKFh4AaABAg",
+   "cid": "Ugw__mrPDx5vgSMZKFh4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lilac",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lilac",
+    "petal": "#C8A2E8",
+    "petalDark": "rgb(169,133,190)",
+    "petalLight": "rgb(219,195,240)",
+    "center": "#F6E7A6",
+    "stem": "#2C7048",
+    "height": 1.1663,
+    "head": 0.4305,
+    "petals": 4,
+    "lean": 0.0398,
+    "phase": 1.1349,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 3.8262
+   }
+  },
+  {
+   "n": 63,
+   "name": "Yaretzi",
+   "by": "@YaretziChacon-k5k",
+   "day": 19,
+   "seed": "Yaretzi#UgxabYqi90-wB_w9fy14AaABAg",
+   "cid": "UgxabYqi90-wB_w9fy14AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "iris",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "iris",
+    "petal": "#B388EB",
+    "petalDark": "rgb(153,113,193)",
+    "petalLight": "rgb(206,178,242)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.3583,
+    "head": 0.4291,
+    "petals": 6,
+    "lean": -0.0326,
+    "phase": 2.6329,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 3.8139
+   }
   }
  ]
 }

@@ -960,6 +960,76 @@ function drawHead(ctx, sp, r, t) {
       });
       break;
     }
+    case 'crocus': {
+      // six pointed petals standing up like a goblet, veins at the base, orange stigma
+      const back = mixColor(sp.petal, '#2E1A47', 0.25);
+      const vein = sp.petal === '#FFFFFF' || sp.petal === '#FFD23F' ? '#8E6BD8' : mixColor(sp.petal, '#2E1A47', 0.45);
+      const cup = (dx, w, h, col) => {
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(dx * r, r * 0.55);
+        ctx.bezierCurveTo(dx * r - w * r, r * 0.3, dx * r - w * r * 0.9, -h * r * 0.6, dx * r, -h * r);
+        ctx.bezierCurveTo(dx * r + w * r * 0.9, -h * r * 0.6, dx * r + w * r, r * 0.3, dx * r, r * 0.55);
+        ctx.fill();
+      };
+      [-0.42, 0.42, 0].forEach((dx, i) => cup(dx * 0.9, 0.36, 1.15 - i * 0.02, back));
+      ctx.strokeStyle = rgba('#FF7B00', 1);
+      ctx.lineWidth = Math.max(1, r * 0.05);
+      [-0.1, 0, 0.1].forEach((u) => {
+        ctx.beginPath();
+        ctx.moveTo(0, r * 0.2);
+        ctx.quadraticCurveTo(u * r, -r * 0.3, u * r * 1.8, -r * 0.62);
+        ctx.stroke();
+      });
+      [-0.55, 0.55, 0].forEach((dx, i) => {
+        cup(dx, 0.34, i === 2 ? 0.95 : 1.05, i === 2 ? sp.petal : mixColor(sp.petal, '#FFFFFF', 0.12));
+        ctx.strokeStyle = rgba(vein, 0.55);
+        ctx.lineWidth = Math.max(1, r * 0.025);
+        for (let k = -1; k <= 1; k++) {
+          ctx.beginPath();
+          ctx.moveTo(dx * r + k * r * 0.05, r * 0.45);
+          ctx.lineTo(dx * r + k * r * 0.09, r * 0.05);
+          ctx.stroke();
+        }
+      });
+      ctx.fillStyle = rgba('#FFFFFF', 0.3);
+      ellipse(ctx, -r * 0.12, -r * 0.45, r * 0.07, r * 0.22, 0.1);
+      ctx.fill();
+      break;
+    }
+    case 'lilac': {
+      // a cone of many tiny four-petal florets, lighter at the tip, with a few buds on top
+      const n = 46;
+      for (let i = 0; i < n; i++) {
+        const u = i / n; // 0 bottom .. 1 top
+        const y = r * 0.6 - u * r * 2.1;
+        const wid = r * 0.85 * (1 - u * 0.82);
+        const a = i * 2.399 + sp.rot;
+        const x = Math.cos(a) * wid * Math.sqrt((i % 7) / 7 + 0.15);
+        const fr = r * (0.17 - u * 0.06);
+        const shade = (Math.sin(a) + 1) / 2;
+        const col = mixColor(sp.petal, i % 3 ? '#FFFFFF' : '#4B2A72', i % 3 ? 0.18 + u * 0.25 : 0.18 * shade);
+        ctx.save();
+        ctx.translate(x, y);
+        ctx.rotate(a);
+        ctx.fillStyle = col;
+        for (let p = 0; p < 4; p++) {
+          ctx.rotate(Math.PI / 2);
+          ellipse(ctx, fr * 0.55, 0, fr * 0.55, fr * 0.36, 0);
+          ctx.fill();
+        }
+        ctx.fillStyle = sp.center;
+        ellipse(ctx, 0, 0, fr * 0.18, fr * 0.18, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = mixColor(sp.petal, '#FFFFFF', 0.35);
+      [[0, -1.55], [-0.08, -1.45], [0.09, -1.47]].forEach(([u, v]) => {
+        ellipse(ctx, u * r, v * r, r * 0.07, r * 0.09, 0);
+        ctx.fill();
+      });
+      break;
+    }
     case 'daffodil': {
       // six broad petals and a frilled trumpet in the middle
       const back = mixColor(sp.petal, '#C9951B', 0.24);
