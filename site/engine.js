@@ -1030,6 +1030,38 @@ function drawHead(ctx, sp, r, t) {
       });
       break;
     }
+    case 'chrysanthemum': {
+      // three rings of narrow spoon petals, outer ones darker, a tight cushion of short petals in the middle
+      const rings = [[1.0, 26, 0.36], [0.74, 20, 0.12], [0.5, 15, 0.0]];
+      rings.forEach(([rr, n, dark], ri) => {
+        const col = mixColor(sp.petal, '#2B1020', dark);
+        const hi = mixColor(sp.petal, '#FFFFFF', 0.25 + ri * 0.08);
+        for (let i = 0; i < n; i++) {
+          const a = (i / n) * Math.PI * 2 + ri * 0.21 + sp.rot;
+          const len = r * rr * (0.92 + ((i * 7) % 5) * 0.02);
+          ctx.save();
+          ctx.rotate(a);
+          ctx.fillStyle = col;
+          ellipse(ctx, len * 0.55, 0, len * 0.5, r * 0.075 * (1.1 - ri * 0.15), 0);
+          ctx.fill();
+          ctx.fillStyle = rgba(hi, 0.55);
+          ellipse(ctx, len * 0.62, -r * 0.015, len * 0.3, r * 0.025, 0);
+          ctx.fill();
+          ctx.restore();
+        }
+      });
+      for (let i = 0; i < 22; i++) {
+        const a = i * 2.399;
+        const d = Math.sqrt(i / 22) * r * 0.26;
+        ctx.fillStyle = mixColor(sp.petal, i % 2 ? '#FFFFFF' : '#2B1020', 0.15);
+        ellipse(ctx, Math.cos(a) * d, Math.sin(a) * d, r * 0.07, r * 0.045, a);
+        ctx.fill();
+      }
+      ctx.fillStyle = rgba(sp.center, 0.55);
+      ellipse(ctx, 0, 0, r * 0.08, r * 0.08, 0);
+      ctx.fill();
+      break;
+    }
     case 'daffodil': {
       // six broad petals and a frilled trumpet in the middle
       const back = mixColor(sp.petal, '#C9951B', 0.24);
