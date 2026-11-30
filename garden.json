@@ -1976,6 +1976,35 @@
     "twoLeaves": true,
     "rot": 3.6299
    }
+  },
+  {
+   "n": 69,
+   "name": "Malawi",
+   "by": "@LawiCilps",
+   "day": 20,
+   "seed": "Malawi#UgxnGMPFmniIylcg6yl4AaABAg",
+   "cid": "UgxnGMPFmniIylcg6yl4AaABAg",
+   "reason": "for the people that died",
+   "label": null,
+   "species": "lupine",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "lupine",
+    "petal": "#FFFFFF",
+    "petalDark": "rgb(212,206,208)",
+    "petalLight": "rgb(255,255,255)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.3096,
+    "head": 0.22,
+    "petals": 8,
+    "lean": 0.0219,
+    "phase": 3.1973,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 4.394
+   }
   }
  ]
 }
