@@ -2121,6 +2121,93 @@
     "twoLeaves": true,
     "rot": 3.2893
    }
+  },
+  {
+   "n": 74,
+   "name": "Tanishi",
+   "by": "@Tokito-kun_Muichiro",
+   "day": 22,
+   "seed": "Tanishi#Ugx-aXCgN4_sHHgEjb54AaABAg~6",
+   "cid": "Ugx-aXCgN4_sHHgEjb54AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "spiderlily",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "spiderlily",
+    "petal": "#FF8FA3",
+    "petalDark": "rgb(212,118,137)",
+    "petalLight": "rgb(255,182,195)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 1.3377,
+    "head": 0.4006,
+    "petals": 6,
+    "lean": 0.0124,
+    "phase": 3.0545,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 3.3432
+   }
+  },
+  {
+   "n": 75,
+   "name": "clover",
+   "by": "@Abazabba-j1h",
+   "day": 22,
+   "seed": "clover#UgzHqCFuDPyyMzi8Wrh4AaABAg",
+   "cid": "UgzHqCFuDPyyMzi8Wrh4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "peony",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "peony",
+    "petal": "#F48FB1",
+    "petalDark": "rgb(203,118,148)",
+    "petalLight": "rgb(248,182,204)",
+    "center": "#F2C14E",
+    "stem": "#3A8A57",
+    "height": 0.9953,
+    "head": 0.4607,
+    "petals": 7,
+    "lean": 0.0319,
+    "phase": 0.8428,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.4253
+   }
+  },
+  {
+   "n": 76,
+   "name": "Alayna",
+   "by": "@Stargirl-c1f",
+   "day": 22,
+   "seed": "Alayna#UgyUVcgraAl_nXVZ0-J4AaABAg",
+   "cid": "UgyUVcgraAl_nXVZ0-J4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#F78FB3",
+    "petalDark": "rgb(206,118,149)",
+    "petalLight": "rgb(250,182,206)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.4868,
+    "head": 0.3619,
+    "petals": 10,
+    "lean": -0.0639,
+    "phase": 1.0349,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 3.7044
+   }
   }
  ]
 }

@@ -1062,6 +1062,41 @@ function drawHead(ctx, sp, r, t) {
       ctx.fill();
       break;
     }
+    case 'peony': {
+      // outer ring of broad cupped petals, a ruffled middle ring, and a crumpled cushion of small petals in the heart
+      const deep = mixColor(sp.petal, '#7A1F3D', 0.22);
+      const mid = mixColor(sp.petal, '#7A1F3D', 0.08);
+      const light = mixColor(sp.petal, '#FFFFFF', 0.28);
+      const cup = (a, len, wid, col, edge) => {
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.25, -wid, len * 0.85, -wid * 1.1, len, -wid * 0.35);
+        ctx.quadraticCurveTo(len * 1.06, 0, len, wid * 0.35);
+        ctx.bezierCurveTo(len * 0.85, wid * 1.1, len * 0.25, wid, 0, 0);
+        ctx.fill();
+        ctx.fillStyle = rgba(edge, 0.45);
+        ellipse(ctx, len * 0.78, 0, len * 0.16, wid * 0.55, 0);
+        ctx.fill();
+        ctx.restore();
+      };
+      for (let i = 0; i < 8; i++) cup(sp.rot + (i / 8) * Math.PI * 2, r * 1.05, r * 0.42, deep, mid);
+      for (let i = 0; i < 7; i++) cup(sp.rot + 0.4 + (i / 7) * Math.PI * 2, r * 0.8, r * 0.36, mid, light);
+      for (let i = 0; i < 6; i++) cup(sp.rot + 0.15 + (i / 6) * Math.PI * 2, r * 0.58, r * 0.3, sp.petal, light);
+      for (let i = 0; i < 18; i++) {
+        const a = i * 2.399 + sp.rot;
+        const d = Math.sqrt(i / 18) * r * 0.32;
+        ctx.fillStyle = i % 3 ? light : mid;
+        ellipse(ctx, Math.cos(a) * d, Math.sin(a) * d, r * 0.13, r * 0.08, a + 1.2);
+        ctx.fill();
+      }
+      ctx.fillStyle = rgba(sp.center, 0.35);
+      ellipse(ctx, 0, 0, r * 0.06, r * 0.06, 0);
+      ctx.fill();
+      break;
+    }
     case 'daffodil': {
       // six broad petals and a frilled trumpet in the middle
       const back = mixColor(sp.petal, '#C9951B', 0.24);
