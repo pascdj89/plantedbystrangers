@@ -1062,6 +1062,102 @@ function drawHead(ctx, sp, r, t) {
       ctx.fill();
       break;
     }
+    case 'primrose': {
+      // five broad petals, each with a small notch at the tip, a darker yellow eye
+      const dark = mixColor(sp.petal, '#5A2A4A', 0.12);
+      for (let i = 0; i < 5; i++) {
+        const a = sp.rot + (i / 5) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = i % 2 ? sp.petal : dark;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(r * 0.35, -r * 0.55, r * 1.0, -r * 0.5, r * 0.98, -r * 0.08);
+        ctx.lineTo(r * 0.82, 0);
+        ctx.lineTo(r * 0.98, r * 0.08);
+        ctx.bezierCurveTo(r * 1.0, r * 0.5, r * 0.35, r * 0.55, 0, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = rgba('#FFD23F', 0.9);
+      ellipse(ctx, 0, 0, r * 0.32, r * 0.32, 0);
+      ctx.fill();
+      ctx.fillStyle = '#E09F00';
+      ellipse(ctx, 0, 0, r * 0.1, r * 0.1, 0);
+      ctx.fill();
+      break;
+    }
+    case 'snapdragon': {
+      // stacked florets up a spike: each floret a puffy upper lip over a rounder lower lip, smaller towards the tip
+      const n = 11;
+      const hi = mixColor(sp.petal, '#FFFFFF', 0.3);
+      const lo = mixColor(sp.petal, '#5A1E3A', 0.15);
+      for (let i = 0; i < n; i++) {
+        const u = i / (n - 1);
+        const y = r * 0.6 - u * r * 2.2;
+        const side = i % 2 ? 1 : -1;
+        const x = side * r * 0.22 * (1 - u * 0.6);
+        const fr = r * (0.42 - u * 0.24);
+        ctx.fillStyle = lo;
+        ellipse(ctx, x + side * fr * 0.15, y + fr * 0.25, fr * 0.75, fr * 0.55, 0);
+        ctx.fill();
+        ctx.fillStyle = sp.petal;
+        ellipse(ctx, x, y - fr * 0.1, fr * 0.7, fr * 0.5, side * 0.3);
+        ctx.fill();
+        ctx.fillStyle = hi;
+        ellipse(ctx, x - side * fr * 0.15, y - fr * 0.25, fr * 0.3, fr * 0.2, 0);
+        ctx.fill();
+        ctx.fillStyle = rgba(sp.center, 0.9);
+        ellipse(ctx, x + side * fr * 0.2, y + fr * 0.15, fr * 0.18, fr * 0.12, 0);
+        ctx.fill();
+      }
+      ctx.fillStyle = mixColor(sp.petal, '#7FB069', 0.4);
+      ellipse(ctx, 0, -r * 1.72, r * 0.08, r * 0.12, 0);
+      ctx.fill();
+      break;
+    }
+    case 'daylily': {
+      // three broad petals and three narrow sepals, recurved, a darker throat, long curved stamens
+      const throat = mixColor(sp.petal, '#FFE066', 0.45);
+      const vein = mixColor(sp.petal, '#3A0A14', 0.25);
+      for (let i = 0; i < 6; i++) {
+        const a = sp.rot + (i / 6) * Math.PI * 2;
+        const wide = i % 2 === 0;
+        const len = r * (wide ? 1.05 : 0.95);
+        const wid = r * (wide ? 0.34 : 0.22);
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = wide ? sp.petal : mixColor(sp.petal, '#3A0A14', 0.1);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.3, -wid, len * 0.8, -wid * 0.9, len, wid * 0.15);
+        ctx.bezierCurveTo(len * 0.8, wid * 0.7, len * 0.3, wid * 0.8, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = rgba(vein, 0.5);
+        ctx.lineWidth = r * 0.025;
+        ctx.beginPath();
+        ctx.moveTo(r * 0.1, 0);
+        ctx.quadraticCurveTo(len * 0.5, -wid * 0.1, len * 0.9, wid * 0.1);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.fillStyle = throat;
+      ellipse(ctx, 0, 0, r * 0.3, r * 0.3, 0);
+      ctx.fill();
+      ctx.strokeStyle = '#F6D743';
+      ctx.lineWidth = r * 0.025;
+      for (let i = 0; i < 6; i++) {
+        const a = sp.rot + 0.3 + i * 0.5;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(Math.cos(a) * r * 0.5, Math.sin(a) * r * 0.5 - r * 0.25, Math.cos(a) * r * 0.75, Math.sin(a) * r * 0.75 - r * 0.15);
+        ctx.stroke();
+        ctx.fillStyle = '#B5651D';
+        ellipse(ctx, Math.cos(a) * r * 0.75, Math.sin(a) * r * 0.75 - r * 0.15, r * 0.05, r * 0.03, a);
+        ctx.fill();
+      }
+      break;
+    }
     case 'peony': {
       // outer ring of broad cupped petals, a ruffled middle ring, and a crumpled cushion of small petals in the heart
       const deep = mixColor(sp.petal, '#7A1F3D', 0.22);
