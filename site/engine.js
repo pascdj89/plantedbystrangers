@@ -1062,6 +1062,68 @@ function drawHead(ctx, sp, r, t) {
       ctx.fill();
       break;
     }
+    case 'rafflesia': {
+      // five thick, rounded lobes with pale warts, a raised rim and a dark bowl with spikes inside
+      const dark = mixColor(sp.petal, '#2A0A08', 0.25);
+      for (let i = 0; i < 5; i++) {
+        const a = sp.rot + (i / 5) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = dark;
+        ellipse(ctx, r * 0.62, 0, r * 0.5, r * 0.44, 0);
+        ctx.fill();
+        ctx.fillStyle = sp.petal;
+        ellipse(ctx, r * 0.6, 0, r * 0.45, r * 0.39, 0);
+        ctx.fill();
+        ctx.fillStyle = rgba('#F3E3D0', 0.85);
+        for (let k = 0; k < 9; k++) {
+          const u = 0.3 + ((k * 37) % 9) / 13;
+          const w = (((k * 53) % 7) / 7 - 0.5) * 0.6;
+          ellipse(ctx, r * u, r * w, r * 0.05, r * 0.04, 0);
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+      ctx.fillStyle = mixColor(sp.petal, '#F3E3D0', 0.35);
+      ellipse(ctx, 0, 0, r * 0.36, r * 0.36, 0);
+      ctx.fill();
+      ctx.fillStyle = sp.center;
+      ellipse(ctx, 0, 0, r * 0.27, r * 0.27, 0);
+      ctx.fill();
+      ctx.fillStyle = rgba('#E8D6C0', 0.6);
+      for (let k = 0; k < 10; k++) {
+        const a = k * 0.63;
+        ellipse(ctx, Math.cos(a) * r * 0.14, Math.sin(a) * r * 0.14, r * 0.025, r * 0.025, 0);
+        ctx.fill();
+      }
+      break;
+    }
+    case 'anemone': {
+      // six broad rounded petals, a dark ring of stamens and a dark centre
+      const shade = mixColor(sp.petal, '#2A1A3A', 0.12);
+      for (let i = 0; i < 6; i++) {
+        const a = sp.rot + (i / 6) * Math.PI * 2;
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = i % 2 ? sp.petal : shade;
+        ellipse(ctx, r * 0.55, 0, r * 0.5, r * 0.36, 0);
+        ctx.fill();
+        ctx.restore();
+      }
+      ctx.fillStyle = rgba('#FFFFFF', 0.25);
+      ellipse(ctx, 0, 0, r * 0.42, r * 0.42, 0);
+      ctx.fill();
+      for (let k = 0; k < 22; k++) {
+        const a = k * (Math.PI * 2 / 22) + sp.rot;
+        ctx.fillStyle = '#2B2440';
+        ellipse(ctx, Math.cos(a) * r * 0.27, Math.sin(a) * r * 0.27, r * 0.035, r * 0.035, 0);
+        ctx.fill();
+      }
+      ctx.fillStyle = sp.center;
+      ellipse(ctx, 0, 0, r * 0.19, r * 0.19, 0);
+      ctx.fill();
+      break;
+    }
     case 'primrose': {
       // five broad petals, each with a small notch at the tip, a darker yellow eye
       const dark = mixColor(sp.petal, '#5A2A4A', 0.12);
