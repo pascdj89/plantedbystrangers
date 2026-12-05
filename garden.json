@@ -2469,6 +2469,35 @@
     "twoLeaves": true,
     "rot": 4.459
    }
+  },
+  {
+   "n": 86,
+   "name": "harmony",
+   "by": "@Stargirl-c1f",
+   "day": 25,
+   "seed": "harmony#UgzVh_ht7ZT-JJifM2t4AaABAg",
+   "cid": "UgzVh_ht7ZT-JJifM2t4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#9B6FCF",
+    "petalDark": "rgb(134,93,171)",
+    "petalLight": "rgb(190,161,224)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.4938,
+    "head": 0.4311,
+    "petals": 13,
+    "lean": 0.0355,
+    "phase": 2.2552,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 5.6817
+   }
   }
  ]
 }
