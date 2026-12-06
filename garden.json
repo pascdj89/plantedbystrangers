@@ -2397,9 +2397,9 @@
    "spec": {
     "v": 1,
     "type": "rose",
-    "petal": "#FFF1E6",
-    "petalDark": "rgb(212,195,189)",
-    "petalLight": "rgb(255,246,239)",
+    "petal": "#C8A2E8",
+    "petalDark": "rgb(169,133,190)",
+    "petalLight": "rgb(219,195,240)",
     "center": "#FFD166",
     "stem": "#3A8A57",
     "height": 1.4133,
@@ -2410,7 +2410,8 @@
     "leafSide": 1,
     "twoLeaves": true,
     "rot": 5.056
-   }
+   },
+   "recolored": "2026-12-06 (Pasc)"
   },
   {
    "n": 84,
