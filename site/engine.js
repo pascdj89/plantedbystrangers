@@ -530,7 +530,7 @@ function drawSeedSpot(ctx, pr, k, t) {
 
 // Procedural flowers. A flower is fully determined by its seed string, so the same
 // commenter always gets the same flower (video, website, prints).
-const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower' };
+const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not' };
 function speciesLabel(type) {
   return LABEL[type] || type;
 }
@@ -1060,6 +1060,58 @@ function drawHead(ctx, sp, r, t) {
       ctx.fillStyle = rgba(sp.center, 0.55);
       ellipse(ctx, 0, 0, r * 0.08, r * 0.08, 0);
       ctx.fill();
+      break;
+    }
+    case 'carnation': {
+      // three rings of fan-shaped petals with toothed edges, darker inside
+      const deep = mixColor(sp.petal, '#5A1030', 0.18);
+      const light = mixColor(sp.petal, '#FFFFFF', 0.3);
+      const fan = (a, len, wid, col) => {
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.lineTo(len * 0.8, -wid);
+        for (let k = 0; k <= 6; k++) {
+          const y = -wid + (2 * wid * k) / 6;
+          ctx.lineTo(len * (k % 2 ? 0.92 : 1.02), y);
+        }
+        ctx.lineTo(len * 0.8, wid);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+      for (let i = 0; i < 10; i++) fan(sp.rot + (i / 10) * Math.PI * 2, r * 0.98, r * 0.34, deep);
+      for (let i = 0; i < 9; i++) fan(sp.rot + 0.3 + (i / 9) * Math.PI * 2, r * 0.74, r * 0.3, sp.petal);
+      for (let i = 0; i < 7; i++) fan(sp.rot + 0.15 + (i / 7) * Math.PI * 2, r * 0.48, r * 0.26, light);
+      ctx.fillStyle = deep;
+      ellipse(ctx, 0, 0, r * 0.12, r * 0.12, 0);
+      ctx.fill();
+      break;
+    }
+    case 'forgetmenot': {
+      // a loose dome of tiny flowers: five round petals, yellow eye with a white ring
+      const n = 13;
+      for (let i = 0; i < n; i++) {
+        const a = i * 2.399 + sp.rot;
+        const d = Math.sqrt(i / n) * r * 0.85;
+        const fx = Math.cos(a) * d;
+        const fy = Math.sin(a) * d * 0.8;
+        const fr = r * (0.26 - (i / n) * 0.06);
+        ctx.fillStyle = i % 3 ? sp.petal : mixColor(sp.petal, '#2A3A80', 0.12);
+        for (let k = 0; k < 5; k++) {
+          const b = a + (k / 5) * Math.PI * 2;
+          ellipse(ctx, fx + Math.cos(b) * fr * 0.55, fy + Math.sin(b) * fr * 0.55, fr * 0.45, fr * 0.45, 0);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#FFFFFF';
+        ellipse(ctx, fx, fy, fr * 0.3, fr * 0.3, 0);
+        ctx.fill();
+        ctx.fillStyle = sp.center;
+        ellipse(ctx, fx, fy, fr * 0.18, fr * 0.18, 0);
+        ctx.fill();
+      }
       break;
     }
     case 'rafflesia': {
