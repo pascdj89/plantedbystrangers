@@ -2702,6 +2702,93 @@
     "twoLeaves": true,
     "rot": 1.9327
    }
+  },
+  {
+   "n": 94,
+   "name": "arielle",
+   "by": "@AriellaauroraTrible",
+   "day": 27,
+   "seed": "arielle#Ugy9KGGR2XSiDfGQSwN4AaABAg",
+   "cid": "Ugy9KGGR2XSiDfGQSwN4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "tulip",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "tulip",
+    "petal": "#4A0E1E",
+    "petalDark": "rgb(71,18,33)",
+    "petalLight": "rgb(137,98,109)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 0.999,
+    "head": 0.3016,
+    "petals": 11,
+    "lean": -0.074,
+    "phase": 0.3354,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 4.9821
+   }
+  },
+  {
+   "n": 95,
+   "name": "Grandfather",
+   "by": "@DefneAliosman-h2v",
+   "day": 27,
+   "seed": "Grandfather#Ugx41fONbIJ0enQRsIF4AaABAg",
+   "cid": "Ugx41fONbIJ0enQRsIF4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "tulip",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "tulip",
+    "petal": "#FFFFFF",
+    "petalDark": "rgb(212,206,208)",
+    "petalLight": "rgb(255,255,255)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 0.82,
+    "head": 0.3566,
+    "petals": 8,
+    "lean": 0.0617,
+    "phase": 0.7406,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 0.5287
+   }
+  },
+  {
+   "n": 96,
+   "name": "Serenity",
+   "by": "@Stargirl-c1f",
+   "day": 27,
+   "seed": "Serenity#UgyixopOCzwNyMB31JV4AaABAg",
+   "cid": "UgyixopOCzwNyMB31JV4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "hydrangea",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "hydrangea",
+    "petal": "#BFDCA0",
+    "petalDark": "rgb(162,178,134)",
+    "petalLight": "rgb(213,232,193)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.1465,
+    "head": 0.5079,
+    "petals": 10,
+    "lean": 0.0109,
+    "phase": 5.1178,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 5.9308
+   }
   }
  ]
 }
