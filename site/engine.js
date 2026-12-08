@@ -1062,6 +1062,54 @@ function drawHead(ctx, sp, r, t) {
       ctx.fill();
       break;
     }
+    case 'lotus': {
+      // two rings of long pointed petals, pale at the base and blushed at the tip, and a flat yellow seed pod
+      const tip = mixColor(sp.petal, '#C2185B', 0.3);
+      const base = mixColor(sp.petal, '#FFFFFF', 0.45);
+      const leaf = (a, len, wid, col) => {
+        ctx.save();
+        ctx.rotate(a);
+        const g = ctx.createLinearGradient(0, 0, len, 0);
+        g.addColorStop(0, base);
+        g.addColorStop(0.6, col);
+        g.addColorStop(1, tip);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.45, -wid, len, 0);
+        ctx.quadraticCurveTo(len * 0.45, wid, 0, 0);
+        ctx.fill();
+        ctx.strokeStyle = rgba(tip, 0.35);
+        ctx.lineWidth = r * 0.02;
+        ctx.beginPath();
+        ctx.moveTo(r * 0.1, 0);
+        ctx.lineTo(len * 0.9, 0);
+        ctx.stroke();
+        ctx.restore();
+      };
+      for (let i = 0; i < 9; i++) leaf(sp.rot + (i / 9) * Math.PI * 2, r * 1.05, r * 0.36, sp.petal);
+      for (let i = 0; i < 7; i++) leaf(sp.rot + 0.35 + (i / 7) * Math.PI * 2, r * 0.7, r * 0.3, mixColor(sp.petal, '#FFFFFF', 0.15));
+      ctx.fillStyle = '#E0B43A';
+      ellipse(ctx, 0, 0, r * 0.26, r * 0.26, 0);
+      ctx.fill();
+      ctx.fillStyle = '#C8961E';
+      for (let k = 0; k < 7; k++) {
+        const a = k * 0.9;
+        const d = k === 0 ? 0 : r * 0.14;
+        ellipse(ctx, Math.cos(a) * d, Math.sin(a) * d, r * 0.04, r * 0.04, 0);
+        ctx.fill();
+      }
+      ctx.strokeStyle = '#F6D743';
+      ctx.lineWidth = r * 0.02;
+      for (let k = 0; k < 16; k++) {
+        const a = k * 0.39;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * r * 0.27, Math.sin(a) * r * 0.27);
+        ctx.lineTo(Math.cos(a) * r * 0.38, Math.sin(a) * r * 0.38);
+        ctx.stroke();
+      }
+      break;
+    }
     case 'carnation': {
       // three rings of fan-shaped petals with toothed edges, darker inside
       const deep = mixColor(sp.petal, '#5A1030', 0.18);
