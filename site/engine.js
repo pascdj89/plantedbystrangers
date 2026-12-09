@@ -2039,5 +2039,617 @@ function petalColor(sp) {
   return sp.petal;
 }
 
-return { setSize, FONT, project, gardenPos, drawSky, drawGround, drawMotes, drawLightAndVignette, drawTag, drawFlower, speciesLabel };
+// The life tree (idea from Pasc, 26.11.2026): one tree near the middle of the garden that
+// grows with the number of flowers. SAMPLE ONLY for now: nothing in the videos or on the
+// website draws it yet. Second round (26.11., evening): braided trunk, roots as wide as the
+// crown, foliage made of leaves, softer light.
+//
+// drawLifeTree(ctx, x, y, s, flowers, t, opts)
+//   x, y     ground point of the trunk in pixels
+//   s        pixels per garden unit (the same scale flowers are drawn with)
+//   flowers  number of flowers in the garden: the only thing the tree grows from
+//   t        time in seconds (sway, twinkle)
+//   opts     { night: 0..1, glowOnly: bool }  night: how dark the scene is (the light shows
+//            more in the dark); glowOnly: draw just the light, for a pass over a dark grade
+//
+// The tree is one fixed skeleton (same seed, same branches for ever). Growth only reveals
+// more of it, so it never jumps or changes shape from one day to the next.
+const MAXD = 5;
+// growth value at which branches of each depth start to appear
+const BIRTH = [-1, 0.03, 0.1, 0.21, 0.36, 0.52];
+const SPAN = 0.15;
+const WIDTH = [1, 0.46, 0.3, 0.19, 0.12, 0.075];
+const LEAF = [0.17, 0.135, 0.115, 0.1, 0.09, 0.085];
+const LEAVES = 30; // leaves per puff of foliage, at most
+
+const TREE_STEP = 10; // one visible step for every ten flowers
+function treeGrowth(flowers) {
+  return 1 - Math.exp(-Math.max(0, flowers) / 300);
+}
+function treeHeight(flowers) {
+  // in garden units; a flower is roughly 1 to 1.4 units tall
+  return 2.2 + 6.9 * treeGrowth(flowers);
+}
+// what the tree gains on the way (flowers needed)
+const TREE_MILESTONES = { roots: 30, blossoms: 100, lanterns: 250, gold: 400, veins: 500, heart: 600, aura: 750 };
+
+function leafSet(seed) {
+  const r = mulberry32(hashString('life-tree-leaf-' + seed));
+  const out = [];
+  for (let k = 0; k < LEAVES; k++) {
+    const a = r() * Math.PI * 2;
+    const rr = Math.sqrt(r()) * 1.1;
+    out.push({ ord: k, dx: Math.cos(a) * rr, dy: Math.sin(a) * rr * 0.92, rot: a + (r() - 0.5) * 1.2, len: 0.34 + r() * 0.22, tone: r() });
+  }
+  return out.sort((p, q) => q.dy - p.dy); // lowest leaves first, the top ones lie over them
+}
+
+let SKELETON = null;
+function skeleton() {
+  if (SKELETON) return SKELETON;
+  const rnd = mulberry32(hashString('the-life-tree-v1'));
+  const segs = [];
+  const grow = (x, y, ang, len, d, parent) => {
+    const x2 = x + Math.sin(ang) * len;
+    const y2 = y + Math.cos(ang) * len;
+    const bend = (rnd() - 0.5) * 0.55;
+    const cx = (x + x2) / 2 + Math.cos(ang) * bend * len * 0.32;
+    const cy = (y + y2) / 2 - Math.sin(ang) * bend * len * 0.32;
+    const idx = segs.push({ x, y, x2, y2, cx, cy, d, len, ang, parent, kids: [], birth: BIRTH[d] + rnd() * 0.07, r1: rnd(), r2: rnd(), r3: rnd() }) - 1;
+    if (parent >= 0) segs[parent].kids.push(idx);
+    if (d >= MAXD) return;
+    const n = d === 0 ? 5 : rnd() < 0.5 ? 2 : 3;
+    for (let i = 0; i < n; i++) {
+      let a;
+      if (d === 0) a = [-1.02, -0.52, -0.02, 0.5, 1.0][i] + (rnd() - 0.5) * 0.12;
+      else a = ang * 0.8 + (i / (n - 1) - 0.5) * 1.05 + (rnd() - 0.5) * 0.36;
+      a = clamp(a, -1.45, 1.45); // nothing grows downwards
+      const l = len * (d === 0 ? [0.74, 0.86, 0.92, 0.86, 0.74][i] : 0.7) * (0.88 + rnd() * 0.24);
+      grow(x2, y2, a, l, d + 1, idx);
+    }
+  };
+  grow(0, 0, 0.05, 0.34, 0, -1);
+  // normalise so the full tree is exactly 1 high
+  const top = Math.max(...segs.map((s) => s.y2));
+  segs.forEach((s, i) => {
+    ['x', 'y', 'x2', 'y2', 'cx', 'cy', 'len'].forEach((k) => (s[k] /= top));
+    s.leavesA = leafSet(i + 'a');
+    s.leavesB = leafSet(i + 'b');
+  });
+  // roots: six a side, the first ones longest; `end` is where the tip lies relative to the
+  // ground line (in tree heights): below zero behind the trunk, above zero towards the viewer
+  const rr = mulberry32(hashString('the-life-tree-roots-v1'));
+  const roots = [];
+  for (let i = 0; i < 12; i++) {
+    const rank = Math.floor(i / 2);
+    roots.push({
+      side: i % 2 ? 1 : -1,
+      rank,
+      len: 1 - rank * 0.13 + rr() * 0.08,
+      end: [0.018, -0.03, 0.062, -0.012, 0.1, 0.04][rank] + (rr() - 0.5) * 0.012,
+      wig: 1.4 + rr() * 1.6,
+      ph: rr() * 6.28,
+      w: 0.5 - rank * 0.055,
+      fork: 0.32 + rr() * 0.28,
+      forkDir: rr() < 0.5 ? -1 : 1,
+    });
+  }
+  SKELETON = { segs, roots };
+  return SKELETON;
+}
+
+const hex = (c) => [parseInt(c.slice(1, 3), 16), parseInt(c.slice(3, 5), 16), parseInt(c.slice(5, 7), 16)];
+const mix = (a, b, k) => {
+  const A = hex(a);
+  const B = hex(b);
+  return '#' + A.map((v, i) => Math.round(lerp(v, B[i], clamp(k))).toString(16).padStart(2, '0')).join('');
+};
+const rgbaHex = (c, a) => `rgba(${hex(c).join(',')},${a})`;
+const seg01 = (v, a, b) => clamp((v - a) / (b - a));
+
+function drawLifeTree(ctx, x, y, s, flowers, t = 0, opts = {}) {
+  const night = clamp(opts.night ?? 0);
+  const only = !!opts.glowOnly;
+  const g = treeGrowth(flowers);
+  const Hpx = treeHeight(flowers) * s;
+  const { segs, roots } = skeleton();
+  const M = TREE_MILESTONES;
+  const sway = Math.sin(t * 0.7) * 0.012 + Math.sin(t * 0.31 + 1.3) * 0.008;
+  // point on a segment at fraction u, in pixels; higher parts sway a little more
+  const P = (sg, u) => {
+    const X = (1 - u) * (1 - u) * sg.x + 2 * (1 - u) * u * sg.cx + u * u * sg.x2;
+    const Y = (1 - u) * (1 - u) * sg.y + 2 * (1 - u) * u * sg.cy + u * u * sg.y2;
+    return [x + (X + sway * Y * Y * 1.6) * Hpx, y - Y * Hpx];
+  };
+  const vis = segs.map((sg) => (sg.d === 0 ? 1 : clamp((g - sg.birth) / SPAN)));
+  const trunk = segs[0];
+  const W0 = Hpx * 0.18 * (0.26 + 0.74 * g);
+  const rootK = seg01(flowers, M.roots, M.roots + 240);
+  const braidK = seg01(g, 0.1, 0.42); // a sapling has one stem; the strands show as it ages
+  const glowK = seg01(flowers, M.veins, M.veins + 300);
+  const heartK = seg01(flowers, M.heart, M.heart + 200);
+  const auraK = seg01(flowers, M.aura, M.aura + 250);
+  const pulse = 0.85 + 0.15 * Math.sin(t * 1.6);
+  const woodK = seg01(g, 0.015, 0.12); // a sprout is green, wood comes later
+  const bark = mix('#5FAE62', '#7B5235', woodK);
+  const barkDark = mix('#3F8A4A', '#4A2E1F', woodK);
+  const barkLight = mix('#8FD08A', '#B08258', woodK);
+
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  const path = (pts) => {
+    ctx.beginPath();
+    pts.forEach(([px, py], k) => (k ? ctx.lineTo(px, py) : ctx.moveTo(px, py)));
+  };
+  // a line of light: wide and faint, then narrower and stronger, so it never looks drawn on
+  const glowLine = (pts, lw, a, rgb) => {
+    if (pts.length < 2 || a <= 0.004) return;
+    path(pts);
+    [[7, 0.05], [3.4, 0.11], [1.5, 0.24], [0.6, 0.46]].forEach(([m, k]) => {
+      ctx.strokeStyle = `rgba(${rgb},${Math.min(1, a * k)})`;
+      ctx.lineWidth = lw * m;
+      ctx.stroke();
+    });
+  };
+
+  const crownTop = P(trunk, 1);
+  const crownY = y - Hpx * 0.68;
+
+  // ---------- light behind everything ----------
+  if (auraK > 0) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const R = Hpx * 0.95;
+    const gr = ctx.createRadialGradient(crownTop[0], crownY, Hpx * 0.1, crownTop[0], crownY, R);
+    const a = (0.1 + 0.16 * night) * auraK * pulse;
+    gr.addColorStop(0, `rgba(190,255,215,${a})`);
+    gr.addColorStop(0.45, `rgba(140,235,200,${a * 0.45})`);
+    gr.addColorStop(1, 'rgba(120,220,190,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.arc(crownTop[0], crownY, R, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.restore();
+  }
+
+  // ---------- shadow on the ground ----------
+  if (!only) {
+    ctx.fillStyle = `rgba(20,60,35,${0.2 * (1 - night * 0.5)})`;
+    ctx.beginPath();
+    ctx.ellipse(x + Hpx * 0.04, y + Hpx * 0.012, Hpx * (0.1 + 0.5 * g), Hpx * (0.018 + 0.06 * g), 0, 0, Math.PI * 2);
+    ctx.fill();
+  }
+
+  // ---------- foliage: collect the puffs ----------
+  const clusters = [];
+  segs.forEach((sg, i) => {
+    const v = vis[i];
+    if (v <= 0.02) return;
+    const kidsOut = sg.kids.length && sg.kids.some((k) => vis[k] > 0.55);
+    if (kidsOut && sg.d < (g > 0.45 ? 2 : 3)) return;
+    const [px, py] = P(sg, v);
+    const r = Hpx * LEAF[sg.d] * (0.75 + sg.r1 * 0.5) * (0.35 + 0.65 * v) * (sg.d === 0 ? lerp(0.5, 0.8, seg01(g, 0, 0.08)) : 1);
+    clusters.push({ px, py, r, i, sg, leaves: sg.leavesA });
+    if (sg.d >= 4 && v > 0.6) {
+      // a second puff half way along outer twigs fills the crown
+      const [mx, my] = P(sg, v * 0.5);
+      clusters.push({ px: mx + (sg.r2 - 0.5) * r, py: my - r * 0.3, r: r * 0.8, i: i + 0.5, sg, leaves: sg.leavesB });
+    }
+  });
+  clusters.sort((a, b) => b.py - a.py); // from the bottom of the crown upwards
+  const hTop = Math.min(...clusters.map((c) => c.py - c.r), y - Hpx * 0.2);
+  const hBot = Math.max(...clusters.map((c) => c.py + c.r), y - Hpx * 0.1);
+  const goldShare = seg01(flowers, M.gold, M.gold + 500) * 0.2;
+  clusters.forEach((c) => {
+    // deep emerald at the bottom of the crown, bright towards the top
+    const k = clamp((hBot - c.py) / Math.max(1, hBot - hTop));
+    let base = mix('#74C56B', mix('#1F7A4D', '#3FB36B', k), seg01(g, 0.05, 0.45));
+    c.gold = c.sg.r3 < goldShare;
+    c.tones = [mix(base, '#0B3526', 0.55), mix(base, '#0B3526', 0.22), base, c.gold ? '#F3D46A' : mix(base, '#CDF28F', 0.55)];
+    c.wob = Math.sin(t * 1.1 + c.i * 1.7) * c.r * 0.03;
+  });
+
+  // the dark inside of the crown, behind the wood
+  if (!only) {
+    clusters.forEach((c) => {
+      ctx.fillStyle = c.tones[0];
+      ctx.beginPath();
+      ctx.arc(c.px + c.r * 0.06, c.py + c.r * 0.2, c.r * 0.98, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  // ---------- roots ----------
+  const base = P(trunk, 0);
+  const rootLines = []; // centre lines, for the light
+  const drawRoot = (x0, y0, side, L, yEnd, w0, rt, seedPh, front, lit) => {
+    const N = 20;
+    const top = [];
+    const bot = [];
+    const mid = [];
+    for (let j = 0; j <= N; j++) {
+      const tt = j / N;
+      const X = x0 + side * L * tt;
+      const Yc = lerp(y0, yEnd, 1 - Math.pow(1 - tt, 2.4)) + Math.sin(tt * Math.PI * rt.wig + seedPh) * Hpx * 0.011 * Math.sin(tt * Math.PI);
+      const w = w0 * Math.pow(1 - tt, 1.15) + 0.5;
+      top.push([X, Yc - w * 0.62]);
+      bot.push([X, Yc + w * 0.38]);
+      mid.push([X, Yc - w * 0.1]);
+    }
+    if (lit) rootLines.push(mid.slice(1, 17));
+    if (only) return;
+    ctx.fillStyle = `rgba(15,45,28,${0.22 * (1 - night * 0.4)})`;
+    path([...top.map(([px, py]) => [px, py + w0 * 0.3]), ...bot.map(([px, py]) => [px, py + w0 * 0.3]).reverse()]);
+    ctx.fill();
+    ctx.fillStyle = front ? bark : mix(bark, barkDark, 0.4);
+    path([...top, ...bot.reverse()]);
+    ctx.fill();
+    // light along the top, dark along the underside: a round root, not a flat band
+    ctx.strokeStyle = rgbaHex(barkLight, 0.55);
+    ctx.lineWidth = Math.max(1, w0 * 0.14);
+    path(top.slice(1, 13).map(([px, py], j) => [px, py + w0 * 0.2 * (1 - j / 14)]));
+    ctx.stroke();
+    ctx.strokeStyle = rgbaHex(barkDark, 0.5);
+    ctx.lineWidth = Math.max(1, w0 * 0.1);
+    path(bot.slice().reverse().slice(1, 14));
+    ctx.stroke();
+  };
+  const rootPass = (front) => {
+    if (rootK <= 0) return;
+    roots.forEach((rt) => {
+      if (rt.end > 0.03 !== front) return;
+      const k = clamp(rootK * 1.7 - rt.rank * 0.14);
+      if (k <= 0) return;
+      const L = Hpx * 0.62 * rt.len * k * (0.4 + 0.6 * g);
+      const w0 = W0 * rt.w;
+      const x0 = base[0] + rt.side * W0 * 0.5;
+      const y0 = y - W0 * 0.42;
+      const yEnd = y + rt.end * Hpx;
+      // a side root first, so the main root lies over where it leaves
+      const ft = rt.fork;
+      const fx = x0 + rt.side * L * ft;
+      const fy = lerp(y0, yEnd, 1 - Math.pow(1 - ft, 2.4));
+      drawRoot(fx, fy, rt.side, L * 0.5, yEnd + rt.forkDir * Hpx * 0.035, w0 * Math.pow(1 - ft, 1.15) * 0.75, rt, rt.ph + 2, front, false);
+      drawRoot(x0, y0, rt.side, L, yEnd, w0, rt, rt.ph, front, true);
+    });
+  };
+  rootPass(false);
+
+  // ---------- trunk: strands wound round each other ----------
+  const TN = 44;
+  const tc = [];
+  for (let k = 0; k <= TN; k++) {
+    const u = k / TN;
+    const [px, py] = P(trunk, u);
+    const flare = 1 + 1.15 * Math.pow(1 - u, 3) * (0.3 + 0.7 * rootK);
+    tc.push([px, py, W0 * lerp(1, 0.64, u) * flare * 0.5]);
+  }
+  const NS = 4;
+  const strand = (k, i) => {
+    const th = (i / TN) * Math.PI * 2.7 + (k * Math.PI * 2) / NS + 0.5;
+    const [px, py, hw] = tc[i];
+    return { x: px + hw * 0.6 * Math.sin(th) * braidK, y: py, sw: hw * lerp(1, 0.46, braidK), depth: Math.cos(th) };
+  };
+  const strandLines = []; // front runs, for the light
+  const ribbon = (run, front) => {
+    if (front) strandLines.push(run.map((p) => [p.x, p.y]));
+    if (only) return;
+    const L = run.map((p) => [p.x - p.sw, p.y]);
+    const R = run.map((p) => [p.x + p.sw, p.y]);
+    path([...L, ...R.slice().reverse()]);
+    if (front) {
+      const tg = ctx.createLinearGradient(x - W0 * 0.8, 0, x + W0 * 0.8, 0);
+      tg.addColorStop(0, barkLight);
+      tg.addColorStop(0.45, bark);
+      tg.addColorStop(1, mix(bark, barkDark, 0.7));
+      ctx.fillStyle = tg;
+    } else ctx.fillStyle = mix(barkDark, '#24140C', 0.25 * woodK);
+    ctx.fill();
+    if (!front || braidK <= 0) return;
+    ctx.strokeStyle = rgbaHex(mix(barkDark, '#24140C', 0.3), 0.7 * braidK);
+    ctx.lineWidth = Math.max(1, W0 * 0.03);
+    path(L);
+    ctx.stroke();
+    path(R);
+    ctx.stroke();
+    ctx.strokeStyle = rgbaHex(barkLight, 0.42 * braidK);
+    ctx.lineWidth = Math.max(1, W0 * 0.035);
+    path(run.map((p) => [p.x - p.sw * 0.45, p.y]));
+    ctx.stroke();
+  };
+  const strandPass = (front) => {
+    for (let k = 0; k < NS; k++) {
+      let run = [];
+      for (let i = 0; i <= TN; i++) {
+        const sp = strand(k, i);
+        if (sp.depth >= 0 === front) {
+          if (!run.length && i > 0) run.push(strand(k, i - 1));
+          run.push(sp);
+        } else if (run.length) {
+          run.push(sp);
+          ribbon(run, front);
+          run = [];
+        }
+      }
+      if (run.length > 1) ribbon(run, front);
+    }
+  };
+  if (!only) {
+    ctx.fillStyle = mix(barkDark, '#24140C', 0.2 * woodK);
+    path([...tc.map(([px, py, hw]) => [px - hw * 0.72, py]), ...tc.map(([px, py, hw]) => [px + hw * 0.72, py]).reverse()]);
+    ctx.fill();
+  }
+  strandPass(false);
+  strandPass(true);
+  if (!only) {
+    // the fork, where the strands part into the limbs
+    ctx.fillStyle = bark;
+    ctx.beginPath();
+    ctx.arc(tc[TN][0], tc[TN][1], tc[TN][2] * 1.02, 0, Math.PI * 2);
+    ctx.fill();
+  }
+  rootPass(true);
+
+  // ---------- a young tree still carries leaves on its stem ----------
+  const sproutK = 1 - seg01(g, 0.06, 0.2);
+  if (sproutK > 0 && !only) {
+    [[0.42, -1], [0.62, 1], [0.8, -1]].forEach(([u, side], k) => {
+      const [lx, ly] = P(trunk, u);
+      const L = Hpx * 0.085 * sproutK * (1 - k * 0.18);
+      ctx.fillStyle = k % 2 ? '#7FCB73' : '#5FB868';
+      ctx.save();
+      ctx.translate(lx, ly);
+      ctx.rotate(side > 0 ? -0.55 : Math.PI + 0.55);
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(L * 0.5, -L * 0.42, L, 0);
+      ctx.quadraticCurveTo(L * 0.5, L * 0.42, 0, 0);
+      ctx.fill();
+      ctx.restore();
+    });
+  }
+
+  // ---------- branches ----------
+  const limbLines = [];
+  for (let d = 1; d <= MAXD; d++) {
+    segs.forEach((sg, i) => {
+      if (sg.d !== d || vis[i] <= 0.02) return;
+      const v = vis[i];
+      const w = Math.max(1, W0 * WIDTH[d] * (0.55 + 0.45 * v));
+      const pts = [];
+      const NP = d <= 2 ? 10 : 5;
+      for (let j = 0; j <= NP; j++) pts.push(P(sg, (v * j) / NP));
+      if (d <= 2 && v > 0.9) limbLines.push({ pts, w, d });
+      if (only) return;
+      if (d > 2) {
+        ctx.strokeStyle = mix(bark, barkDark, 0.45);
+        ctx.lineWidth = w;
+        path(pts);
+        ctx.stroke();
+        return;
+      }
+      // the big limbs taper towards their forks
+      const L = [];
+      const R = [];
+      pts.forEach(([px, py], j) => {
+        const [qx, qy] = pts[Math.min(NP, j + 1)];
+        const [ox, oy] = pts[Math.max(0, j - 1)];
+        const len = Math.hypot(qx - ox, qy - oy) || 1;
+        const hw = w * lerp(0.56, 0.34, j / NP);
+        const nx = (-(qy - oy) / len) * hw;
+        const ny = ((qx - ox) / len) * hw;
+        L.push([px + nx, py + ny]);
+        R.push([px - nx, py - ny]);
+      });
+      ctx.fillStyle = mix(bark, barkDark, d === 1 ? 0.2 : 0.32);
+      path([...L, ...R.slice().reverse()]);
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(pts[NP][0], pts[NP][1], w * 0.34, 0, Math.PI * 2);
+      ctx.fill();
+      if (w > 4) {
+        // light on the upper side, and the twist of the trunk carrying on into the limb
+        const up = L[NP >> 1][1] < R[NP >> 1][1] ? L : R;
+        ctx.strokeStyle = rgbaHex(barkLight, 0.5);
+        ctx.lineWidth = Math.max(1, w * 0.12);
+        path(up.map(([px, py], j) => [lerp(px, pts[j][0], 0.3), lerp(py, pts[j][1], 0.3)]));
+        ctx.stroke();
+        ctx.strokeStyle = rgbaHex(barkDark, 0.34 * braidK);
+        ctx.lineWidth = Math.max(1, w * 0.06);
+        for (let j = 1; j < NP - 1; j += 3) {
+          ctx.beginPath();
+          ctx.moveTo(L[j][0], L[j][1]);
+          ctx.lineTo(R[j + 2][0], R[j + 2][1]);
+          ctx.stroke();
+        }
+      }
+    });
+  }
+
+  // ---------- light in the wood ----------
+  if (glowK > 0) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const a = (0.24 + 0.36 * night) * glowK * pulse;
+    const mint = '140,255,205';
+    strandLines.forEach((pts) => glowLine(pts.slice(0, -1), Math.max(1.5, W0 * 0.04), a * 0.9, mint));
+    // the light leaves the fork a little way up each limb, so it does not pile up in one spot
+    limbLines.forEach((l) => glowLine(l.pts.slice(l.d === 1 ? 2 : 1), Math.max(1.2, l.w * 0.14), a * (l.d === 1 ? 0.8 : 0.5), mint));
+    rootLines.forEach((pts) => glowLine(pts, Math.max(1.2, W0 * 0.026), a * 0.6, mint));
+    ctx.restore();
+  }
+
+  // ---------- the heart: a spiral of light in the trunk ----------
+  if (heartK > 0) {
+    const [hx, hy] = P(trunk, 0.46);
+    const sp = [];
+    for (let k = 0; k <= 48; k++) {
+      const th = (k / 48) * Math.PI * 4.4;
+      const rr = W0 * 0.3 * (k / 48);
+      sp.push([hx + Math.cos(th) * rr, hy + Math.sin(th) * rr * 1.2]);
+    }
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const a = (0.45 + 0.45 * night) * heartK * pulse;
+    const gr = ctx.createRadialGradient(hx, hy, 0, hx, hy, W0 * 0.75);
+    gr.addColorStop(0, `rgba(255,232,150,${a * 0.45})`);
+    gr.addColorStop(1, 'rgba(255,220,120,0)');
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.arc(hx, hy, W0 * 0.75, 0, Math.PI * 2);
+    ctx.fill();
+    glowLine(sp, Math.max(1.3, W0 * 0.035), a, '255,236,165');
+    ctx.restore();
+  }
+
+  // ---------- foliage: leaves ----------
+  if (!only) {
+    clusters.forEach((c) => {
+      ctx.fillStyle = mix(c.tones[0], c.tones[1], 0.5);
+      ctx.beginPath();
+      ctx.arc(c.px + c.wob, c.py, c.r * 0.86, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    clusters.forEach((c) => {
+      const n = clamp(Math.round(c.r / 2.3), 5, LEAVES);
+      const big = lerp(1.7, 1, clamp((n - 5) / 20));
+      c.leaves.forEach((lf) => {
+        if (lf.ord >= n) return;
+        const v = 0.5 - lf.dy * 0.42 - lf.dx * 0.16 + (lf.tone - 0.5) * 0.45;
+        ctx.fillStyle = c.tones[v < 0.36 ? 1 : v < 0.7 ? 2 : 3];
+        const L = c.r * lf.len * big;
+        const cx = c.px + c.wob + lf.dx * c.r;
+        const cy = c.py + lf.dy * c.r;
+        const co = Math.cos(lf.rot);
+        const si = Math.sin(lf.rot);
+        const hx = co * L * 0.5;
+        const hy = si * L * 0.5;
+        const nx = -si * L * 0.42;
+        const ny = co * L * 0.42;
+        ctx.beginPath();
+        ctx.moveTo(cx - hx, cy - hy);
+        ctx.quadraticCurveTo(cx + nx, cy + ny, cx + hx, cy + hy);
+        ctx.quadraticCurveTo(cx - nx, cy - ny, cx - hx, cy - hy);
+        ctx.fill();
+      });
+    });
+  }
+  // in the dark the crown is lit softly from inside
+  if (night > 0 && (glowK > 0 || auraK > 0)) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    clusters.forEach((c) => {
+      if (Math.floor(c.i) % 3) return;
+      const tw = 0.6 + 0.4 * Math.sin(t * 1.3 + c.i * 2.3);
+      const a = 0.05 * night * Math.max(glowK, auraK) * tw;
+      const gr = ctx.createRadialGradient(c.px, c.py, 0, c.px, c.py, c.r * 1.2);
+      gr.addColorStop(0, c.gold ? `rgba(255,236,150,${a * 1.4})` : `rgba(150,255,200,${a})`);
+      gr.addColorStop(1, 'rgba(120,255,190,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(c.px, c.py, c.r * 1.2, 0, Math.PI * 2);
+      ctx.fill();
+    });
+    ctx.restore();
+  }
+
+  // ---------- blossoms ----------
+  const blossomK = seg01(flowers, M.blossoms, M.blossoms + 250);
+  if (blossomK > 0 && !only) {
+    clusters.forEach((c) => {
+      if (c.sg.r2 > 0.2 + 0.25 * blossomK) return; // only some puffs carry blossoms
+      const n = 1 + Math.round(blossomK * 2 * c.sg.r1);
+      for (let k = 0; k < n; k++) {
+        const a = c.sg.r1 * 6.28 + k * 2.399;
+        const rr = c.r * (0.25 + ((k * 0.37 + c.sg.r3) % 1) * 0.6);
+        const bx = c.px + Math.cos(a) * rr;
+        const by = c.py + Math.sin(a) * rr * 0.9;
+        const br = Math.max(1.2, Hpx * 0.0075);
+        ctx.fillStyle = k % 3 === 0 ? '#FFFFFF' : k % 3 === 1 ? '#FFD1E3' : '#FFB3D0';
+        for (let p = 0; p < 5; p++) {
+          const pa = a + (p / 5) * Math.PI * 2;
+          ctx.beginPath();
+          ctx.arc(bx + Math.cos(pa) * br * 0.75, by + Math.sin(pa) * br * 0.75, br * 0.62, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.fillStyle = '#FFD166';
+        ctx.beginPath();
+        ctx.arc(bx, by, br * 0.45, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    });
+  }
+
+  // ---------- lanterns hanging under the crown ----------
+  const lanternN = flowers >= M.lanterns ? Math.min(16, 3 + Math.floor((flowers - M.lanterns) / 45)) : 0;
+  if (lanternN > 0) {
+    const hosts = segs.map((sg, i) => [sg, i]).filter(([sg, i]) => (sg.d === 2 || sg.d === 3) && vis[i] > 0.9 && Math.abs(sg.ang) > 0.45);
+    for (let k = 0; k < Math.min(lanternN, hosts.length); k++) {
+      const [sg] = hosts[Math.floor(((k * 0.618) % 1) * hosts.length)];
+      const [lx, ly] = P(sg, 0.55 + sg.r2 * 0.3);
+      const drop = Hpx * (0.05 + sg.r1 * 0.07);
+      const swing = Math.sin(t * 0.9 + k) * Hpx * 0.004;
+      const lr = Math.max(2, Hpx * 0.012);
+      if (!only) {
+        ctx.strokeStyle = 'rgba(60,40,25,0.6)';
+        ctx.lineWidth = Math.max(1, Hpx * 0.0018);
+        ctx.beginPath();
+        ctx.moveTo(lx, ly);
+        ctx.lineTo(lx + swing, ly + drop);
+        ctx.stroke();
+      }
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const a = 0.3 + 0.3 * night;
+      const LR = lr * (2.4 + 2.2 * night);
+      const gr = ctx.createRadialGradient(lx + swing, ly + drop, 0, lx + swing, ly + drop, LR);
+      gr.addColorStop(0, `rgba(255,225,140,${a})`);
+      gr.addColorStop(1, 'rgba(255,200,90,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(lx + swing, ly + drop, LR, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+      if (only) continue;
+      ctx.fillStyle = '#FFE9A8';
+      ctx.beginPath();
+      ctx.arc(lx + swing, ly + drop, lr, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#FFF8DC';
+      ctx.beginPath();
+      ctx.arc(lx + swing - lr * 0.25, ly + drop - lr * 0.25, lr * 0.45, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }
+
+  // ---------- drifting lights ----------
+  if (auraK > 0) {
+    ctx.save();
+    ctx.globalCompositeOperation = 'lighter';
+    const rnd = mulberry32(977);
+    for (let k = 0; k < 46; k++) {
+      const a0 = rnd() * 6.28;
+      const rad = Hpx * (0.2 + rnd() * 0.62);
+      const sp = 0.05 + rnd() * 0.1;
+      const mx = crownTop[0] + Math.cos(a0 + t * sp) * rad;
+      const my = crownY + Math.sin(a0 * 1.3 + t * sp * 1.4) * rad * 0.62 - Hpx * 0.02 * Math.sin(t * 0.5 + k);
+      const mr = Hpx * (0.003 + rnd() * 0.004);
+      const a = (0.25 + 0.5 * night) * auraK * (0.5 + 0.5 * Math.sin(t * 2 + k * 1.9));
+      const gr = ctx.createRadialGradient(mx, my, 0, mx, my, mr * 4);
+      gr.addColorStop(0, k % 4 === 0 ? `rgba(255,240,170,${a})` : `rgba(190,255,220,${a})`);
+      gr.addColorStop(1, 'rgba(160,255,210,0)');
+      ctx.fillStyle = gr;
+      ctx.beginPath();
+      ctx.arc(mx, my, mr * 4, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+  ctx.restore();
+  return { height: Hpx, top: y - Hpx };
+}
+
+return { setSize, FONT, project, gardenPos, drawSky, drawGround, drawMotes, drawLightAndVignette, drawTag, drawFlower, speciesLabel, drawLifeTree };
 })();

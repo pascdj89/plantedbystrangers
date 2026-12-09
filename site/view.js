@@ -5,6 +5,9 @@ const PBSView = (() => {
   const E = PBS;
   const SPACING = 0.74; // same as src/episodes/daily.js
   const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+  // the Life Tree, where the videos draw it (daily.js: x 0.15, treeZ 3.2, treeScale 2.2);
+  // it grows from the number of flowers, so the site always shows the current stage
+  const TREE = { x: 0.15, z: 3.2, scale: 2.2 };
 
   function place(flowers) {
     return flowers.map((f, i) => {
@@ -38,15 +41,27 @@ const PBSView = (() => {
       if (!pr || pr.sx < -400 || pr.sx > LW + 400) continue;
       items.push({ it, pr });
     }
+    if (E.drawLifeTree) {
+      const pr = E.project(cam, TREE.x - cam.tx, TREE.z - cam.tz);
+      if (pr) items.push({ tree: true, pr });
+    }
     items.sort((a, b) => b.pr.depth - a.pr.depth);
     const heads = [];
     const sel = v.selected;
     let selPr = null;
     if (sel != null) {
-      const s = items.find((x) => x.it.f.n === sel);
+      const s = items.find((x) => x.it && x.it.f.n === sel);
       if (s) selPr = s.pr;
     }
-    for (const { it, pr } of items) {
+    for (const { it, pr, tree } of items) {
+      if (tree) {
+        // fades like a flower when the visitor walks right up to it
+        ctx.save();
+        ctx.globalAlpha = clamp((pr.depth - 1.3) / 1.6);
+        E.drawLifeTree(ctx, pr.sx, pr.sy, pr.s * TREE.scale, v.placed.length, t, { night: 0 });
+        ctx.restore();
+        continue;
+      }
       // a flower right in front of the lens fades out instead of filling the screen
       let alpha = clamp((pr.depth - 1.3) / 1.6);
       // flowers in front of the chosen one step aside, those close behind turn pale (as in the videos)
