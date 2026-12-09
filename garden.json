@@ -3021,6 +3021,35 @@
     "twoLeaves": false,
     "rot": 0.8144
    }
+  },
+  {
+   "n": 105,
+   "name": "lahib",
+   "by": "@ZulfiqarShah-v4j",
+   "day": 29,
+   "seed": "lahib#Ugx9scOBgr6EoGLJk4l4AaABAg",
+   "cid": "Ugx9scOBgr6EoGLJk4l4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lavender",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lavender",
+    "petal": "#9B7EDE",
+    "petalDark": "rgb(134,105,183)",
+    "petalLight": "rgb(190,171,234)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 0.962,
+    "head": 0.2,
+    "petals": 13,
+    "lean": -0.064,
+    "phase": 1.8438,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 1.648
+   }
   }
  ]
 }
