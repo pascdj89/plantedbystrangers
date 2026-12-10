@@ -3050,6 +3050,64 @@
     "twoLeaves": false,
     "rot": 1.648
    }
+  },
+  {
+   "n": 106,
+   "name": "tabeel",
+   "by": "@ZulfiqarShah-v4j",
+   "day": 30,
+   "seed": "tabeel#UgzpmL9OWJtcgW4QvI54AaABAg",
+   "cid": "UgzpmL9OWJtcgW4QvI54AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "tulip",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "tulip",
+    "petal": "#B388EB",
+    "petalDark": "rgb(153,113,193)",
+    "petalLight": "rgb(206,178,242)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 1.1061,
+    "head": 0.365,
+    "petals": 8,
+    "lean": -0.0362,
+    "phase": 3.5302,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 2.5733
+   }
+  },
+  {
+   "n": 107,
+   "name": "daniela",
+   "by": "@D4nisSimion-v5x",
+   "day": 30,
+   "seed": "daniela#Ugymh_6SMiiKRBjGabB4AaABAg",
+   "cid": "Ugymh_6SMiiKRBjGabB4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "poppy",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "poppy",
+    "petal": "#FF7A45",
+    "petalDark": "rgb(212,102,63)",
+    "petalLight": "rgb(255,169,134)",
+    "center": "#2B2B2B",
+    "stem": "#2F7D4F",
+    "height": 1.0752,
+    "head": 0.4163,
+    "petals": 5,
+    "lean": 0.0605,
+    "phase": 2.2962,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.7969
+   }
   }
  ]
 }
