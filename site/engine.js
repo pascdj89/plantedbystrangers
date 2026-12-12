@@ -1787,6 +1787,61 @@ function drawLavender(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx: x + bend, hy: y - stemH * 0.9, r: Math.max(s * 0.2 * seg(g, 0.5, 1), s * 0.1) };
 }
 
+// Catmint (Nepeta): a soft, loose mound of many arching grey-green stems with small heart-shaped
+// leaves and airy whorls of tiny lavender-blue flowers with gaps between them (drawn 12.12.2026).
+function drawCatmint(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.12, 0.7));
+  const flG = seg(g, 0.45, 1);
+  const stems = [[-0.95, 0.62], [0.98, 0.6], [-0.7, 0.78], [0.72, 0.8], [-0.42, 0.9], [0.45, 0.92], [-0.15, 0.98], [0.16, 1.0], [0.0, 0.86]];
+  let top = y - stemH;
+  stems.forEach(([fan, k], si) => {
+    const H = stemH * k * (0.35 + 0.65 * lg);
+    const tx = x + Math.sin(fan) * H * 0.85 + bend * k;
+    const ty = y - H * (1 - Math.abs(fan) * 0.25);
+    const mx = x + Math.sin(fan) * H * 0.2 + bend * 0.15;
+    const my = y - H * 0.6;
+    const bz = (u) => [(1 - u) * (1 - u) * x + 2 * (1 - u) * u * mx + u * u * tx, (1 - u) * (1 - u) * y + 2 * (1 - u) * u * my + u * u * ty];
+    ctx.strokeStyle = si % 2 ? '#6F9A80' : '#628E74';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1.1, s * 0.02);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(mx, my, tx, ty);
+    ctx.stroke();
+    top = Math.min(top, ty);
+    // small soft leaves in pairs along the lower half
+    if (lg > 0) {
+      [0.18, 0.32, 0.46].forEach((u, li) => {
+        const [lx, ly] = bz(u);
+        const w = s * 0.05 * lg * (1 - li * 0.15);
+        ctx.fillStyle = (li + si) % 2 ? '#86AE93' : '#77A386';
+        ellipse(ctx, lx - w * 0.8, ly, w, w * 0.62, -0.5);
+        ctx.fill();
+        ellipse(ctx, lx + w * 0.8, ly - w * 0.2, w, w * 0.62, 0.5);
+        ctx.fill();
+      });
+    }
+    // flower whorls with gaps: 5 small clusters along the upper half
+    const count = 5;
+    for (let i = 0; i < count; i++) {
+      const u = 0.55 + (i / (count - 1)) * 0.45;
+      const kk = clamp(flG * count - (count - 1 - i) * 0.6);
+      if (kk <= 0) continue;
+      const [bx, by] = bz(u);
+      const w = s * 0.026 * (1.15 - (i / count) * 0.45) * easeOutBack(kk);
+      ctx.fillStyle = sp.petalDark;
+      ellipse(ctx, bx, by + w * 0.2, w * 1.5, w * 0.8, 0);
+      ctx.fill();
+      [[-1.1, 0], [1.1, -0.15], [0, -0.7], [-0.55, -0.5], [0.6, -0.55]].forEach(([dx, dy], j) => {
+        ctx.fillStyle = j % 2 ? sp.petal : sp.petalLight;
+        ellipse(ctx, bx + dx * w, by + dy * w, w * 0.62, w * 0.5, dx * 0.4);
+        ctx.fill();
+      });
+    }
+  });
+  return { hx: x + bend, hy: y - stemH * 0.85, r: Math.max(s * 0.22 * seg(g, 0.5, 1), s * 0.1) };
+}
+
 // Lily of the valley: two broad leaves and an arching stem with a row of small white bells.
 function drawLilyValley(ctx, sp, x, y, s, g, stemH, bend, sway) {
   const d = sp.leafSide;
@@ -1914,8 +1969,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid') {
-    const draw = sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint') {
+    const draw = sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;
