@@ -3224,6 +3224,93 @@
     "twoLeaves": true,
     "rot": 2.6607
    }
+  },
+  {
+   "n": 112,
+   "name": "Ruby",
+   "by": "@Kat12..",
+   "day": 33,
+   "seed": "Ruby#UgwDlOV3eo2BXm4yoSx4AaABAg",
+   "cid": "UgwDlOV3eo2BXm4yoSx4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lilyvalley",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "lilyvalley",
+    "petal": "#FFFFFF",
+    "petalDark": "rgb(212,206,208)",
+    "petalLight": "rgb(255,255,255)",
+    "center": "#FFD166",
+    "stem": "#3F9160",
+    "height": 1.0713,
+    "head": 0.24,
+    "petals": 11,
+    "lean": 0.0651,
+    "phase": 0.0355,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.8964
+   }
+  },
+  {
+   "n": 113,
+   "name": "Older brother",
+   "by": "@diabetic-vampire",
+   "day": 33,
+   "seed": "Older brother#Ugx2rKs-pUL5TpCw0p94AaABAg",
+   "cid": "Ugx2rKs-pUL5TpCw0p94AaABAg",
+   "reason": "always calm and never raises his voice at me",
+   "label": null,
+   "species": "lavender",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lavender",
+    "petal": "#9B7EDE",
+    "petalDark": "rgb(134,105,183)",
+    "petalLight": "rgb(190,171,234)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.1235,
+    "head": 0.2,
+    "petals": 13,
+    "lean": -0.0275,
+    "phase": 4.1033,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 3.0017
+   }
+  },
+  {
+   "n": 114,
+   "name": "Socks",
+   "by": "@creepycatzz",
+   "day": 33,
+   "seed": "Socks#UgydqmNWn4Pw5fbuy6V4AaABAg",
+   "cid": "UgydqmNWn4Pw5fbuy6V4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "daisy",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "daisy",
+    "petal": "#E3D4FB",
+    "petalDark": "rgb(190,172,205)",
+    "petalLight": "rgb(237,227,252)",
+    "center": "#FFC233",
+    "stem": "#2F7D4F",
+    "height": 1.1321,
+    "head": 0.3862,
+    "petals": 9,
+    "lean": 0.046,
+    "phase": 0.8609,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.7055
+   }
   }
  ]
 }
