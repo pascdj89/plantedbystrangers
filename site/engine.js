@@ -530,7 +530,7 @@ function drawSeedSpot(ctx, pr, k, t) {
 
 // Procedural flowers. A flower is fully determined by its seed string, so the same
 // commenter always gets the same flower (video, website, prints).
-const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not' };
+const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not', poisonivy: 'poison ivy' };
 function speciesLabel(type) {
   return LABEL[type] || type;
 }
@@ -1842,6 +1842,80 @@ function drawCatmint(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx: x + bend, hy: y - stemH * 0.85, r: Math.max(s * 0.22 * seg(g, 0.5, 1), s * 0.1) };
 }
 
+// Poison ivy: no flower, a low clump of thin reddish stems, each carrying "leaves of three":
+// glossy pointed leaflets, green with slightly reddish edges, the middle one on a longer stalk
+// (drawn 14.12.2026).
+function drawPoisonIvy(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.1, 0.85));
+  const stems = [[-0.75, 0.62, 0.9], [0.7, 0.66, 1.0], [-0.25, 0.95, 1.12], [0.3, 0.84, 1.05], [0.02, 0.55, 0.85]];
+  let topY = y;
+  stems.forEach(([fan, k, sz], si) => {
+    const H = stemH * k * (0.3 + 0.7 * lg);
+    const tx = x + Math.sin(fan) * H * 0.8 + bend * k + Math.sin(sway + si) * s * 0.01;
+    const ty = y - H * (1 - Math.abs(fan) * 0.2);
+    const mx = x + Math.sin(fan) * H * 0.25 + bend * 0.2;
+    const my = y - H * 0.55;
+    ctx.strokeStyle = si % 2 ? '#7A4B32' : '#6E5236';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = Math.max(1.1, s * 0.018);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(mx, my, tx, ty);
+    ctx.stroke();
+    topY = Math.min(topY, ty);
+    const kk = clamp(lg * 1.4 - si * 0.08);
+    if (kk <= 0) return;
+    const L = s * 0.2 * sz * easeOutBack(kk);
+    // direction of the stem at its tip
+    const ang = Math.atan2(ty - my, tx - mx);
+    // three leaflets: two side ones on short stalks, the middle one pushed out further
+    const leaflet = (bx, by, a, len, wid) => {
+      ctx.save();
+      ctx.translate(bx, by);
+      ctx.rotate(a);
+      const path = () => {
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.bezierCurveTo(len * 0.25, -wid * 1.1, len * 0.7, -wid * 0.9, len, 0);
+        ctx.bezierCurveTo(len * 0.7, wid * 0.9, len * 0.25, wid * 1.1, 0, 0);
+        ctx.closePath();
+      };
+      path();
+      ctx.fillStyle = sp.center;          // reddish rim
+      ctx.fill();
+      ctx.save();
+      ctx.translate(len * 0.04, 0);
+      ctx.scale(0.93, 0.86);
+      path();
+      ctx.fillStyle = sp.petal;
+      ctx.fill();
+      ctx.restore();
+      // gloss and mid vein
+      ctx.fillStyle = 'rgba(255,255,255,0.28)';
+      ellipse(ctx, len * 0.42, -wid * 0.32, len * 0.2, wid * 0.16, -0.12);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(30,60,30,0.45)';
+      ctx.lineWidth = Math.max(0.6, wid * 0.08);
+      ctx.beginPath();
+      ctx.moveTo(len * 0.05, 0);
+      ctx.lineTo(len * 0.9, 0);
+      ctx.stroke();
+      ctx.restore();
+    };
+    const mid = [tx + Math.cos(ang) * L * 0.25, ty + Math.sin(ang) * L * 0.25];
+    ctx.strokeStyle = '#6E5236';
+    ctx.lineWidth = Math.max(0.8, s * 0.012);
+    ctx.beginPath();
+    ctx.moveTo(tx, ty);
+    ctx.lineTo(mid[0], mid[1]);
+    ctx.stroke();
+    leaflet(tx, ty, ang - 1.25, L * 0.78, L * 0.3);
+    leaflet(tx, ty, ang + 1.25, L * 0.78, L * 0.3);
+    leaflet(mid[0], mid[1], ang, L, L * 0.34);
+  });
+  return { hx: x + bend, hy: topY, r: Math.max(s * 0.2 * seg(g, 0.4, 1), s * 0.1) };
+}
+
 // Lily of the valley: two broad leaves and an arching stem with a row of small white bells.
 function drawLilyValley(ctx, sp, x, y, s, g, stemH, bend, sway) {
   const d = sp.leafSide;
@@ -1969,8 +2043,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint') {
-    const draw = sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy') {
+    const draw = sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;

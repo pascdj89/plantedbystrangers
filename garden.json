@@ -3311,6 +3311,93 @@
     "twoLeaves": true,
     "rot": 1.7055
    }
+  },
+  {
+   "n": 115,
+   "name": "Taylor",
+   "by": "@Ebr10-w8c",
+   "day": 34,
+   "seed": "Taylor#Ugx1oL2VwhlpLNQWXsV4AaABAg",
+   "cid": "Ugx1oL2VwhlpLNQWXsV4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "poisonivy",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "poisonivy",
+    "petal": "#3E9B4F",
+    "petalDark": "rgb(61,128,71)",
+    "petalLight": "rgb(130,190,141)",
+    "center": "#C0583F",
+    "stem": "#3A8A57",
+    "height": 0.8259,
+    "head": 0.3,
+    "petals": 9,
+    "lean": 0.0003,
+    "phase": 1.3154,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 4.707
+   }
+  },
+  {
+   "n": 116,
+   "name": null,
+   "by": "@Justbreathzzzz",
+   "day": 34,
+   "seed": "stranger#UgzZHiNcRs4_wQlaT3B4AaABAg",
+   "cid": "UgzZHiNcRs4_wQlaT3B4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lily",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lily",
+    "petal": "#FFD95A",
+    "petalDark": "rgb(212,176,80)",
+    "petalLight": "rgb(255,230,148)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 1.3549,
+    "head": 0.3904,
+    "petals": 6,
+    "lean": -0.0042,
+    "phase": 1.3107,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 0.8648
+   }
+  },
+  {
+   "n": 117,
+   "name": "Sivanandan",
+   "by": "@SkellyLabTheSkeleton",
+   "day": 34,
+   "seed": "Sivanandan#UgwjL54rNAC125pRma14AaABAg",
+   "cid": "UgwjL54rNAC125pRma14AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lilac",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lilac",
+    "petal": "#9B7EDE",
+    "petalDark": "rgb(134,105,183)",
+    "petalLight": "rgb(190,171,234)",
+    "center": "#F6E7A6",
+    "stem": "#3F9160",
+    "height": 1.2839,
+    "head": 0.431,
+    "petals": 4,
+    "lean": 0.0229,
+    "phase": 1.5796,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 5.2971
+   }
   }
  ]
 }
