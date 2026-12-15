@@ -3398,6 +3398,35 @@
     "twoLeaves": true,
     "rot": 5.2971
    }
+  },
+  {
+   "n": 118,
+   "name": "the gardener",
+   "by": "@Maddybee-q2h",
+   "day": 35,
+   "seed": "the gardener#UgysGob7X6Btq6Y-ZDR4AaABAg",
+   "cid": "UgysGob7X6Btq6Y-ZDR4AaABAg",
+   "reason": "You always make my day",
+   "label": null,
+   "species": "poppy",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "poppy",
+    "petal": "#FF7A45",
+    "petalDark": "rgb(212,102,63)",
+    "petalLight": "rgb(255,169,134)",
+    "center": "#2B2B2B",
+    "stem": "#2C7048",
+    "height": 0.8875,
+    "head": 0.4398,
+    "petals": 5,
+    "lean": 0.0304,
+    "phase": 2.4346,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 4.3388
+   }
   }
  ]
 }
