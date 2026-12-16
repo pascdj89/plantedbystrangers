@@ -3427,6 +3427,64 @@
     "twoLeaves": false,
     "rot": 4.3388
    }
+  },
+  {
+   "n": 119,
+   "name": null,
+   "by": "@Rotten_lime",
+   "day": 36,
+   "seed": "stranger#UgxONvYlEPxfuNq9GXF4AaABAg",
+   "cid": "UgxONvYlEPxfuNq9GXF4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "jasmine",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "jasmine",
+    "petal": "#FBF8EE",
+    "petalDark": "rgb(209,200,195)",
+    "petalLight": "rgb(252,250,244)",
+    "center": "#24683B",
+    "stem": "#3F9160",
+    "height": 0.9147,
+    "head": 0.4182,
+    "petals": 8,
+    "lean": 0.0348,
+    "phase": 1.0289,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 4.5147
+   }
+  },
+  {
+   "n": 120,
+   "name": "Marissa",
+   "by": "@Shadow57417",
+   "day": 36,
+   "seed": "Marissa#UgyPRFemnIZf0h7fQRp4AaABAg",
+   "cid": "UgyPRFemnIZf0h7fQRp4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "carnation",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "carnation",
+    "petal": "#E63946",
+    "petalDark": "rgb(192,51,64)",
+    "petalLight": "rgb(239,126,135)",
+    "center": "#F06C9B",
+    "stem": "#3A8A57",
+    "height": 1.1333,
+    "head": 0.3871,
+    "petals": 14,
+    "lean": -0.0197,
+    "phase": 4.2165,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 2.7219
+   }
   }
  ]
 }

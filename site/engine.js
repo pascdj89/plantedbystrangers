@@ -530,7 +530,7 @@ function drawSeedSpot(ctx, pr, k, t) {
 
 // Procedural flowers. A flower is fully determined by its seed string, so the same
 // commenter always gets the same flower (video, website, prints).
-const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not', poisonivy: 'poison ivy' };
+const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not', poisonivy: 'poison ivy', jasmine: 'arabian jasmine' };
 function speciesLabel(type) {
   return LABEL[type] || type;
 }
@@ -1160,6 +1160,54 @@ function drawHead(ctx, sp, r, t) {
         ellipse(ctx, fx, fy, fr * 0.18, fr * 0.18, 0);
         ctx.fill();
       }
+      break;
+    }
+    case 'jasmine': {
+      // Arabian jasmine (sampaguita): dark oval leaves behind, a tight cluster of white star
+      // flowers with pointed petals and a pale yellow-green eye, a few closed buds
+      const leafC = sp.center;
+      [[-0.75, 0.35, -0.9], [0.78, 0.3, 0.95], [-0.35, 0.7, -0.4], [0.4, 0.72, 0.45]].forEach(([lx, ly, la]) => {
+        ctx.fillStyle = leafC;
+        ellipse(ctx, lx * r, ly * r, r * 0.42, r * 0.2, la);
+        ctx.fill();
+        ctx.strokeStyle = rgba('#FFFFFF', 0.18);
+        ctx.lineWidth = Math.max(1, r * 0.025);
+        ctx.beginPath();
+        ctx.moveTo(lx * r - Math.cos(la) * r * 0.36, ly * r - Math.sin(la) * r * 0.36);
+        ctx.lineTo(lx * r + Math.cos(la) * r * 0.36, ly * r + Math.sin(la) * r * 0.36);
+        ctx.stroke();
+      });
+      const spots = [[0, -0.05, 0.62], [-0.55, 0.05, 0.48], [0.55, 0.02, 0.5], [-0.25, -0.55, 0.45], [0.3, -0.52, 0.46], [0.02, 0.45, 0.42]];
+      spots.forEach(([fx0, fy0, fs], i) => {
+        const fx = fx0 * r, fy = fy0 * r, fr = r * fs;
+        const n = sp.petals + (i % 2);
+        const rot = sp.rot + i * 0.7;
+        for (let k = 0; k < n; k++) {
+          const b = rot + (k / n) * Math.PI * 2;
+          ctx.save();
+          ctx.translate(fx, fy);
+          ctx.rotate(b);
+          ctx.fillStyle = mixColor(sp.petal, '#C9C2B0', (k + i) % 3 === 0 ? 0.22 : 0.06);
+          ctx.beginPath();
+          ctx.moveTo(fr * 0.08, -fr * 0.12);
+          ctx.quadraticCurveTo(fr * 0.6, -fr * 0.24, fr * 0.95, 0);
+          ctx.quadraticCurveTo(fr * 0.6, fr * 0.24, fr * 0.08, fr * 0.12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.restore();
+        }
+        ctx.fillStyle = '#E9EFC2';
+        ellipse(ctx, fx, fy, fr * 0.16, fr * 0.16, 0);
+        ctx.fill();
+        ctx.fillStyle = '#C9C36A';
+        ellipse(ctx, fx, fy, fr * 0.07, fr * 0.07, 0);
+        ctx.fill();
+      });
+      ctx.fillStyle = mixColor(sp.petal, '#E8E2CC', 0.25);
+      [[-0.7, -0.6], [0.72, -0.55], [0.0, -0.95]].forEach(([bx, by]) => {
+        ellipse(ctx, bx * r, by * r, r * 0.09, r * 0.15, bx * 0.6);
+        ctx.fill();
+      });
       break;
     }
     case 'rafflesia': {
