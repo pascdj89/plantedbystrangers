@@ -3485,6 +3485,64 @@
     "twoLeaves": false,
     "rot": 2.7219
    }
+  },
+  {
+   "n": 121,
+   "name": "Melissa",
+   "by": "@D4nisSimion-v5x",
+   "day": 37,
+   "seed": "Melissa#UgzFaxQpaFfNoHNebg54AaABAg",
+   "cid": "UgzFaxQpaFfNoHNebg54AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "sunflower",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "sunflower",
+    "petal": "#FFB000",
+    "petalDark": "rgb(212,144,9)",
+    "petalLight": "rgb(255,204,89)",
+    "center": "#5A3A22",
+    "stem": "#2F7D4F",
+    "height": 1.3935,
+    "head": 0.4229,
+    "petals": 19,
+    "lean": 0.0583,
+    "phase": 0.9795,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.2706
+   }
+  },
+  {
+   "n": 122,
+   "name": "Midnight",
+   "by": "@eduardnunez1535",
+   "day": 37,
+   "seed": "Midnight#UgzvFJS4annHw5u0sY14AaABAg",
+   "cid": "UgzvFJS4annHw5u0sY14AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lupine",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "lupine",
+    "petal": "#E6F0FF",
+    "petalDark": "rgb(192,194,208)",
+    "petalLight": "rgb(239,245,255)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 1.3895,
+    "head": 0.22,
+    "petals": 11,
+    "lean": 0.0621,
+    "phase": 0.5503,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 5.563
+   }
   }
  ]
 }
