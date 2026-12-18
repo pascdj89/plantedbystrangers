@@ -1110,6 +1110,36 @@ function drawHead(ctx, sp, r, t) {
       }
       break;
     }
+    case 'marigold': {
+      // Tagetes: a full, round pom-pom of short ruffled petals in rings, outer ring frilled and
+      // a little darker, the heart packed tight and deeper in tone
+      const deep = mixColor(sp.petal, sp.center, 0.45);
+      const light = mixColor(sp.petal, '#FFF3B0', 0.25);
+      const ruffle = (a, len, wid, col) => {
+        ctx.save();
+        ctx.rotate(a);
+        ctx.fillStyle = col;
+        ctx.beginPath();
+        ctx.moveTo(0, -wid * 0.5);
+        ctx.lineTo(len * 0.75, -wid);
+        ctx.quadraticCurveTo(len * 1.02, -wid * 0.66, len * 0.94, -wid * 0.2);
+        ctx.quadraticCurveTo(len * 1.06, 0, len * 0.94, wid * 0.2);
+        ctx.quadraticCurveTo(len * 1.02, wid * 0.66, len * 0.75, wid);
+        ctx.lineTo(0, wid * 0.5);
+        ctx.closePath();
+        ctx.fill();
+        ctx.restore();
+      };
+      for (let i = 0; i < 14; i++) ruffle(sp.rot + (i / 14) * Math.PI * 2, r * 1.0, r * 0.28, deep);
+      for (let i = 0; i < 13; i++) ruffle(sp.rot + 0.24 + (i / 13) * Math.PI * 2, r * 0.82, r * 0.27, sp.petal);
+      for (let i = 0; i < 11; i++) ruffle(sp.rot + 0.1 + (i / 11) * Math.PI * 2, r * 0.62, r * 0.25, light);
+      for (let i = 0; i < 9; i++) ruffle(sp.rot + 0.4 + (i / 9) * Math.PI * 2, r * 0.42, r * 0.22, sp.petal);
+      for (let i = 0; i < 6; i++) ruffle(sp.rot + 0.2 + (i / 6) * Math.PI * 2, r * 0.24, r * 0.17, deep);
+      ctx.fillStyle = sp.center;
+      ellipse(ctx, 0, 0, r * 0.08, r * 0.08, 0);
+      ctx.fill();
+      break;
+    }
     case 'carnation': {
       // three rings of fan-shaped petals with toothed edges, darker inside
       const deep = mixColor(sp.petal, '#5A1030', 0.18);
