@@ -1110,6 +1110,58 @@ function drawHead(ctx, sp, r, t) {
       }
       break;
     }
+    case 'protea': {
+      // King Protea seen from the front: two rings of long pointed bracts (silvery-pale at the
+      // base, deeper pink at the tip), then a cream dome made of fine silky hairs with a soft
+      // pink blush towards its heart
+      const tip = mixColor(sp.petal, '#8E2446', 0.32);
+      const base = mixColor(sp.petal, '#FFF4F6', 0.55);
+      const bract = (a, len, wid, col) => {
+        ctx.save();
+        ctx.rotate(a);
+        const g = ctx.createLinearGradient(0, 0, len, 0);
+        g.addColorStop(0, base);
+        g.addColorStop(0.55, col);
+        g.addColorStop(1, tip);
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.moveTo(0, -wid * 0.35);
+        ctx.quadraticCurveTo(len * 0.55, -wid, len, 0);
+        ctx.quadraticCurveTo(len * 0.55, wid, 0, wid * 0.35);
+        ctx.closePath();
+        ctx.fill();
+        ctx.strokeStyle = rgba('#FFFFFF', 0.35);
+        ctx.lineWidth = r * 0.015;
+        ctx.beginPath();
+        ctx.moveTo(len * 0.3, 0);
+        ctx.lineTo(len * 0.85, 0);
+        ctx.stroke();
+        ctx.restore();
+      };
+      for (let i = 0; i < 14; i++) bract(sp.rot + (i / 14) * Math.PI * 2, r * 1.08, r * 0.24, sp.petal);
+      for (let i = 0; i < 12; i++) bract(sp.rot + 0.22 + (i / 12) * Math.PI * 2, r * 0.82, r * 0.22, mixColor(sp.petal, '#FFFFFF', 0.12));
+      const dome = ctx.createRadialGradient(0, 0, 0, 0, 0, r * 0.5);
+      dome.addColorStop(0, mixColor(sp.center, sp.petal, 0.45));
+      dome.addColorStop(0.45, sp.center);
+      dome.addColorStop(1, mixColor(sp.center, '#C9B79A', 0.35));
+      ctx.fillStyle = dome;
+      ellipse(ctx, 0, 0, r * 0.5, r * 0.5, 0);
+      ctx.fill();
+      ctx.strokeStyle = rgba('#FFFFFF', 0.55);
+      ctx.lineWidth = r * 0.012;
+      for (let k = 0; k < 48; k++) {
+        const a = k * 2.399;
+        const d0 = r * (0.06 + (k % 5) * 0.06);
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(a) * d0, Math.sin(a) * d0);
+        ctx.lineTo(Math.cos(a) * (d0 + r * 0.12), Math.sin(a) * (d0 + r * 0.12));
+        ctx.stroke();
+      }
+      ctx.fillStyle = rgba(mixColor(sp.petal, '#FFFFFF', 0.3), 0.5);
+      ellipse(ctx, 0, 0, r * 0.1, r * 0.1, 0);
+      ctx.fill();
+      break;
+    }
     case 'marigold': {
       // Tagetes: a full, round pom-pom of short ruffled petals in rings, outer ring frilled and
       // a little darker, the heart packed tight and deeper in tone
