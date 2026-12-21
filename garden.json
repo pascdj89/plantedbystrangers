@@ -3804,6 +3804,35 @@
     "twoLeaves": false,
     "rot": 0.8018
    }
+  },
+  {
+   "n": 132,
+   "name": "V4mp1re",
+   "by": "@Dreamsdocometrue-justcometrue",
+   "day": 41,
+   "seed": "V4mp1re#UgzcZjW3xBKcYp9gP6F4AaABAg",
+   "cid": "UgzcZjW3xBKcYp9gP6F4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "sunflower",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "sunflower",
+    "petal": "#FFB000",
+    "petalDark": "rgb(212,144,9)",
+    "petalLight": "rgb(255,204,89)",
+    "center": "#5A3A22",
+    "stem": "#2C7048",
+    "height": 1.5252,
+    "head": 0.5178,
+    "petals": 16,
+    "lean": -0.0497,
+    "phase": 2.9374,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 6.1608
+   }
   }
  ]
 }
