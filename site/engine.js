@@ -530,7 +530,7 @@ function drawSeedSpot(ctx, pr, k, t) {
 
 // Procedural flowers. A flower is fully determined by its seed string, so the same
 // commenter always gets the same flower (video, website, prints).
-const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not', poisonivy: 'poison ivy', jasmine: 'arabian jasmine' };
+const LABEL = { lilyvalley: 'lily of the valley', gladiolus: 'sword lily', spiderlily: 'spider lily', glitter: 'glitter flower', forgetmenot: 'forget-me-not', poisonivy: 'poison ivy', jasmine: 'arabian jasmine', silvervine: 'silver vine' };
 function speciesLabel(type) {
   return LABEL[type] || type;
 }
@@ -2046,6 +2046,122 @@ function drawPoisonIvy(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx: x + bend, hy: topY, r: Math.max(s * 0.2 * seg(g, 0.4, 1), s * 0.1) };
 }
 
+// Silver vine (Actinidia polygama, the plant cats love): two stems twining around each other,
+// heart-shaped pointed leaves whose tips turn silver-white near the top, and white five-petalled
+// cup flowers with a ring of yellow stamens (drawn 24.12.2026).
+function drawSilverVine(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.15, 0.85));
+  const d = sp.leafSide;
+  const at = (u, k) => [
+    x + bend * u * u + Math.sin(u * Math.PI * 2.6 + (k ? Math.PI : 0)) * s * 0.075 * (0.35 + u * 0.65) * d,
+    y - stemH * (k ? 0.88 : 1) * u,
+  ];
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  [1, 0].forEach((k) => {
+    ctx.strokeStyle = k ? '#7C6A45' : '#6B7F45';
+    ctx.lineWidth = Math.max(1.2, s * (k ? 0.022 : 0.028));
+    ctx.beginPath();
+    for (let i = 0; i <= 26; i++) {
+      const [px, py] = at(i / 26, k);
+      if (i) ctx.lineTo(px, py);
+      else ctx.moveTo(px, py);
+    }
+    ctx.stroke();
+  });
+  // heart-shaped leaf with a drawn-out tip; silver = share of the leaf that has turned white
+  const heart = (bx, by, a, L, col, silver) => {
+    const w = L * 0.4;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(a);
+    ctx.strokeStyle = '#7C8A50';
+    ctx.lineWidth = Math.max(0.8, s * 0.011);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(L * 0.2, 0);
+    ctx.stroke();
+    ctx.translate(L * 0.18, 0);
+    ctx.beginPath();
+    ctx.moveTo(L * 0.05, 0);
+    ctx.bezierCurveTo(-L * 0.1, -w * 0.7, L * 0.12, -w * 1.25, L * 0.42, -w * 0.88);
+    ctx.bezierCurveTo(L * 0.68, -w * 0.58, L * 0.8, -w * 0.18, L, 0);
+    ctx.bezierCurveTo(L * 0.8, w * 0.18, L * 0.68, w * 0.58, L * 0.42, w * 0.88);
+    ctx.bezierCurveTo(L * 0.12, w * 1.25, -L * 0.1, w * 0.7, L * 0.05, 0);
+    ctx.closePath();
+    if (silver > 0) {
+      const gr = ctx.createLinearGradient(0, 0, L, 0);
+      const cut = clamp(1 - silver, 0.05, 0.9);
+      gr.addColorStop(0, col);
+      gr.addColorStop(Math.max(0, cut - 0.08), col);
+      gr.addColorStop(Math.min(1, cut + 0.1), '#EEF3EC');
+      gr.addColorStop(1, '#FBFDFA');
+      ctx.fillStyle = gr;
+    } else ctx.fillStyle = col;
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(40,80,50,0.3)';
+    ctx.lineWidth = Math.max(0.7, s * 0.007);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(L * 0.06, 0);
+    ctx.lineTo(L * 0.9, 0);
+    [0.25, 0.45, 0.63].forEach((u) => {
+      ctx.moveTo(L * u, 0);
+      ctx.lineTo(L * (u + 0.16), -w * (0.72 - u * 0.5));
+      ctx.moveTo(L * u, 0);
+      ctx.lineTo(L * (u + 0.16), w * (0.72 - u * 0.5));
+    });
+    ctx.stroke();
+    ctx.restore();
+  };
+  const leaves = [[0.13, 1, 0.36, 0], [0.24, -1, 0.38, 0], [0.37, 1, 0.38, 0], [0.49, -1, 0.38, 0.45], [0.62, 1, 0.37, 0.55], [0.74, -1, 0.34, 0.7], [0.86, 1, 0.3, 0.85], [0.95, -1, 0.24, 0.6]];
+  leaves.forEach(([u, side, len, silver], i) => {
+    const k = clamp(lg * 1.6 - i * 0.08);
+    if (k <= 0) return;
+    const [bx, by] = at(u, 0);
+    const droop = 0.12 + (i % 3) * 0.1 - u * 0.4 + sway * 0.6;
+    heart(bx, by, side * d > 0 ? droop : Math.PI - droop, s * len * easeOutBack(k), i % 2 ? '#4FA36E' : '#3F9160', silver);
+  });
+  // flowers sit in the leaf axils, nodding a little
+  const bloom = seg(g, 0.5, 1);
+  [[0.32, -1, 0.95], [0.56, 1, 1.05], [0.7, 1, 0.9], [0.8, -1, 1.05], [0.99, 1, 1.15]].forEach(([u, side, sz], i) => {
+    const k = clamp(bloom * 2 - i * 0.2);
+    if (k <= 0) return;
+    const [bx, by] = at(u, 0);
+    const R = s * 0.125 * sz * easeOutBack(k);
+    const top = u > 0.95;
+    const cx = bx + (top ? 0 : side * d * s * 0.13) + sway * s * 0.05;
+    const cy = by + (top ? -s * 0.02 : s * 0.05);
+    ctx.strokeStyle = '#7C8A50';
+    ctx.lineWidth = Math.max(0.9, s * 0.013);
+    ctx.beginPath();
+    ctx.moveTo(bx, by);
+    ctx.quadraticCurveTo((bx + cx) / 2, by - s * 0.02, cx, cy);
+    ctx.stroke();
+    for (let p = 0; p < 5; p++) {
+      const a = sp.rot + i * 0.9 + (p / 5) * Math.PI * 2;
+      ctx.fillStyle = p % 2 ? sp.petal : mixColor(sp.petal, '#D5DCC8', 0.25);
+      ellipse(ctx, cx + Math.cos(a) * R * 0.55, cy + Math.sin(a) * R * 0.55, R * 0.56, R * 0.45, a);
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(110,130,100,0.35)';
+      ctx.lineWidth = Math.max(0.6, s * 0.006);
+      ctx.stroke();
+    }
+    ctx.fillStyle = '#DDE8B0';
+    ellipse(ctx, cx, cy, R * 0.26, R * 0.26, 0);
+    ctx.fill();
+    ctx.fillStyle = sp.center;
+    for (let q = 0; q < 11; q++) {
+      const a = (q / 11) * Math.PI * 2 + i;
+      const rr = R * (q % 2 ? 0.4 : 0.31);
+      ellipse(ctx, cx + Math.cos(a) * rr, cy + Math.sin(a) * rr, R * 0.075, R * 0.075, 0);
+      ctx.fill();
+    }
+  });
+  const [mx, my] = at(1, 0);
+  return { hx: mx, hy: my - s * 0.04, r: Math.max(s * 0.2 * seg(g, 0.5, 1), s * 0.1) };
+}
+
 // Lily of the valley: two broad leaves and an arching stem with a row of small white bells.
 function drawLilyValley(ctx, sp, x, y, s, g, stemH, bend, sway) {
   const d = sp.leafSide;
@@ -2173,8 +2289,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy') {
-    const draw = sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine') {
+    const draw = sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;

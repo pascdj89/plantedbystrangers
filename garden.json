@@ -3833,6 +3833,64 @@
     "twoLeaves": true,
     "rot": 6.1608
    }
+  },
+  {
+   "n": 133,
+   "name": "Jasmine",
+   "by": "@UhhhhRipple",
+   "day": 44,
+   "seed": "Jasmine#UgyzS4l_i6D56uRJHT54AaABAg",
+   "cid": "UgyzS4l_i6D56uRJHT54AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "jasmine",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "jasmine",
+    "petal": "#E6F0FF",
+    "petalDark": "rgb(192,194,208)",
+    "petalLight": "rgb(239,245,255)",
+    "center": "#24683B",
+    "stem": "#2F7D4F",
+    "height": 0.8525,
+    "head": 0.404,
+    "petals": 6,
+    "lean": 0.029,
+    "phase": 4.6986,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 0.4843
+   }
+  },
+  {
+   "n": 134,
+   "name": "Keetu",
+   "by": "@I_am_The_Snek",
+   "day": 44,
+   "seed": "Keetu#UgxGD-pHAJHtRPHstVp4AaABAg",
+   "cid": "UgxGD-pHAJHtRPHstVp4AaABAg",
+   "reason": "the sweetest little soul I've ever seen",
+   "label": null,
+   "species": "silvervine",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "silvervine",
+    "petal": "#E6F0FF",
+    "petalDark": "rgb(192,194,208)",
+    "petalLight": "rgb(239,245,255)",
+    "center": "#EBA92B",
+    "stem": "#3A8A57",
+    "height": 1.1687,
+    "head": 0.24,
+    "petals": 5,
+    "lean": 0.0789,
+    "phase": 4.9631,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 2.8217
+   }
   }
  ]
 }
