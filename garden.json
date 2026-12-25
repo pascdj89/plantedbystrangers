@@ -3891,6 +3891,64 @@
     "twoLeaves": false,
     "rot": 2.8217
    }
+  },
+  {
+   "n": 135,
+   "name": "brother",
+   "by": "@yerinvpop03",
+   "day": 45,
+   "seed": "brother#UgzLa32PUi_Qo7QKiKx4AaABAg~2",
+   "cid": "UgzLa32PUi_Qo7QKiKx4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#C9184A",
+    "petalDark": "rgb(170,26,67)",
+    "petalLight": "rgb(220,105,137)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.1144,
+    "head": 0.4068,
+    "petals": 13,
+    "lean": -0.0071,
+    "phase": 5.2137,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 3.0595
+   }
+  },
+  {
+   "n": 136,
+   "name": "Naptha",
+   "by": "@benjaminu.2501",
+   "day": 45,
+   "seed": "Naptha#UgwHohbWkI-z3AQqq8p4AaABAg",
+   "cid": "UgwHohbWkI-z3AQqq8p4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lupine",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "lupine",
+    "petal": "#F1EAFF",
+    "petalDark": "rgb(201,189,208)",
+    "petalLight": "rgb(246,241,255)",
+    "center": "#FFD166",
+    "stem": "#3F9160",
+    "height": 1.7596,
+    "head": 0.22,
+    "petals": 8,
+    "lean": 0.0756,
+    "phase": 2.9439,
+    "leafSide": -1,
+    "twoLeaves": false,
+    "rot": 2.2531
+   }
   }
  ]
 }
