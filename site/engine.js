@@ -2046,6 +2046,133 @@ function drawPoisonIvy(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx: x + bend, hy: topY, r: Math.max(s * 0.2 * seg(g, 0.4, 1), s * 0.1) };
 }
 
+// Nightshade (bittersweet, Solanum dulcamara): a leaning woody stem with pointed dark leaves and
+// loose hanging clusters of small violet stars, petals swept back around a yellow cone, plus a few
+// berries turning from green to red (drawn 26.12.2026).
+function drawNightshade(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.15, 0.85));
+  const d = sp.leafSide;
+  const at = (u) => [x + bend * u * u + Math.sin(u * Math.PI * 1.7) * s * 0.07 * d, y - stemH * u];
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#5B5A45';
+  ctx.lineWidth = Math.max(1.3, s * 0.034);
+  ctx.beginPath();
+  for (let i = 0; i <= 24; i++) {
+    const [px, py] = at(i / 24);
+    if (i) ctx.lineTo(px, py);
+    else ctx.moveTo(px, py);
+  }
+  ctx.stroke();
+  const leaf = (bx, by, a, L, col) => {
+    const w = L * 0.34;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(a);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(L * 0.08, -w * 1.2, L * 0.45, -w * 1.15, L, 0);
+    ctx.bezierCurveTo(L * 0.45, w * 1.15, L * 0.08, w * 1.2, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(215,235,205,0.35)';
+    ctx.lineWidth = Math.max(0.7, s * 0.008);
+    ctx.beginPath();
+    ctx.moveTo(L * 0.04, 0);
+    ctx.lineTo(L * 0.88, 0);
+    [0.25, 0.45, 0.63].forEach((u) => {
+      [-1, 1].forEach((q) => {
+        ctx.moveTo(L * u, 0);
+        ctx.lineTo(L * (u + 0.15), q * w * (0.68 - u * 0.5));
+      });
+    });
+    ctx.stroke();
+    ctx.restore();
+  };
+  [[0.14, 1, 0.4], [0.27, -1, 0.42], [0.42, 1, 0.42], [0.57, -1, 0.4], [0.72, 1, 0.36], [0.86, -1, 0.32], [0.98, 1, 0.28]].forEach(([u, side, len], i) => {
+    const k = clamp(lg * 1.6 - i * 0.09);
+    if (k <= 0) return;
+    const [bx, by] = at(u);
+    const lift = -0.5 + (i % 3) * 0.14 + sway * 0.5;
+    leaf(bx, by, side * d > 0 ? lift : Math.PI - lift, s * len * easeOutBack(k), i % 2 ? '#2F7048' : '#3A7F52');
+  });
+  const bloom = seg(g, 0.5, 1);
+  const thread = (ax, ay, bx, by) => {
+    ctx.strokeStyle = '#6A5570';
+    ctx.lineWidth = Math.max(0.9, s * 0.013);
+    ctx.beginPath();
+    ctx.moveTo(ax, ay);
+    ctx.quadraticCurveTo(bx, ay - s * 0.03, bx, by);
+    ctx.stroke();
+  };
+  const star = (cx, cy, R, rot) => {
+    for (let p = 0; p < 5; p++) {
+      const a = rot + (p / 5) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(cx, cy);
+      ctx.rotate(a);
+      ctx.fillStyle = p % 2 ? sp.petal : sp.petalLight || mixColor(sp.petal, '#FFFFFF', 0.18);
+      ctx.beginPath();
+      ctx.moveTo(0, -R * 0.2);
+      ctx.quadraticCurveTo(R * 0.55, -R * 0.4, R, 0);
+      ctx.quadraticCurveTo(R * 0.55, R * 0.4, 0, R * 0.2);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(50,20,80,0.4)';
+      ctx.lineWidth = Math.max(0.6, s * 0.007);
+      ctx.beginPath();
+      ctx.moveTo(R * 0.2, 0);
+      ctx.lineTo(R * 0.85, 0);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // the cone of fused stamens points down and forward
+    ctx.fillStyle = mixColor(sp.center, '#7A4A00', 0.25);
+    ellipse(ctx, cx, cy, R * 0.27, R * 0.27, 0);
+    ctx.fill();
+    ctx.fillStyle = sp.center;
+    ctx.beginPath();
+    ctx.moveTo(cx - R * 0.22, cy - R * 0.04);
+    ctx.quadraticCurveTo(cx - R * 0.08, cy + R * 0.42, cx, cy + R * 0.56);
+    ctx.quadraticCurveTo(cx + R * 0.08, cy + R * 0.42, cx + R * 0.22, cy - R * 0.04);
+    ctx.closePath();
+    ctx.fill();
+  };
+  // [height on the stem, side, reach, blossoms as x / drop / size]
+  [[0.5, 1, 0.24, [[0, 0.2, 0.9], [0.17, 0.12, 0.8]]],
+    [0.66, -1, 0.26, [[0, 0.2, 1], [0.18, 0.1, 0.85], [-0.12, 0.34, 0.8]]],
+    [0.98, 1, 0.14, [[0.14, 0.18, 1.05], [-0.1, 0.12, 1.1], [0.03, 0.36, 0.95], [-0.28, 0.24, 0.9]]]].forEach(([u, side, reach, list], c) => {
+    const [bx, by] = at(u);
+    list.forEach(([ox, drop, sz], i) => {
+      const k = clamp(bloom * 2 - c * 0.25 - i * 0.14);
+      if (k <= 0) return;
+      const cx = bx + side * d * s * (reach + ox) + sway * s * 0.06;
+      const cy = by + s * (drop - 0.06);
+      thread(bx, by, cx, cy);
+      star(cx, cy, s * 0.135 * sz * easeOutBack(k), sp.rot + i * 1.1 + c);
+    });
+  });
+  // berries low on the stem
+  const bk = clamp(seg(g, 0.7, 1));
+  if (bk > 0) {
+    const [bx, by] = at(0.36);
+    [[-0.16, 0.12, '#D7263D'], [-0.25, 0.2, '#E8743B'], [-0.11, 0.24, '#D7263D'], [-0.31, 0.09, '#8DB04A']].forEach(([ox, oy, col]) => {
+      const cx = bx + ox * d * s;
+      const cy = by + oy * s;
+      thread(bx, by, cx, cy - s * 0.03);
+      ctx.fillStyle = col;
+      ellipse(ctx, cx, cy, s * 0.04 * bk, s * 0.05 * bk, 0);
+      ctx.fill();
+      ctx.fillStyle = 'rgba(255,255,255,0.55)';
+      ellipse(ctx, cx - s * 0.012, cy - s * 0.016, s * 0.01 * bk, s * 0.013 * bk, 0);
+      ctx.fill();
+    });
+  }
+  const [hx, hy] = at(1);
+  return { hx, hy, r: Math.max(s * 0.24 * bloom, s * 0.1) };
+}
+
 // Silver vine (Actinidia polygama, the plant cats love): two stems twining around each other,
 // heart-shaped pointed leaves whose tips turn silver-white near the top, and white five-petalled
 // cup flowers with a ring of yellow stamens (drawn 24.12.2026).
@@ -2289,8 +2416,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine') {
-    const draw = sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine' || sp.type === 'nightshade') {
+    const draw = sp.type === 'nightshade' ? drawNightshade : sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;

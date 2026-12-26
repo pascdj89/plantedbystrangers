@@ -3949,6 +3949,93 @@
     "twoLeaves": false,
     "rot": 2.2531
    }
+  },
+  {
+   "n": 137,
+   "name": "Dad's mom",
+   "by": "@ෆ1c3B34rෆ",
+   "day": 46,
+   "seed": "dads mom#UgwxFjRyUgnFY-aQ3m14AaABAg",
+   "cid": "UgwxFjRyUgnFY-aQ3m14AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "forgetmenot",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "forgetmenot",
+    "petal": "#F49AC1",
+    "petalDark": "rgb(203,127,160)",
+    "petalLight": "rgb(248,189,215)",
+    "center": "#FFD23F",
+    "stem": "#3F9160",
+    "height": 0.7514,
+    "head": 0.3826,
+    "petals": 5,
+    "lean": 0.0388,
+    "phase": 0.4523,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 0.4467
+   }
+  },
+  {
+   "n": 138,
+   "name": "Dimitri",
+   "by": "@LayanTwTTurkstani-k1f",
+   "day": 46,
+   "seed": "Dimitri#UgzVTCUWstxQzb-fc8R4AaABAg",
+   "cid": "UgzVTCUWstxQzb-fc8R4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "nightshade",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "nightshade",
+    "petal": "#7F56C4",
+    "petalDark": "rgb(112,74,162)",
+    "petalLight": "rgb(172,145,217)",
+    "center": "#FFC72C",
+    "stem": "#3F9160",
+    "height": 1.3073,
+    "head": 0.24,
+    "petals": 5,
+    "lean": 0.0754,
+    "phase": 1.903,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 3.3084
+   }
+  },
+  {
+   "n": 139,
+   "name": null,
+   "by": "@Lily-k6x8c",
+   "day": 46,
+   "seed": "stranger#UgySMKrhNC_wPyztJld4AaABAg~2",
+   "cid": "UgySMKrhNC_wPyztJld4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "lilac",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "lilac",
+    "petal": "#C8A2E8",
+    "petalDark": "rgb(169,133,190)",
+    "petalLight": "rgb(219,195,240)",
+    "center": "#F6E7A6",
+    "stem": "#3F9160",
+    "height": 1.2433,
+    "head": 0.463,
+    "petals": 4,
+    "lean": -0.0203,
+    "phase": 4.9231,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 0.7373
+   }
   }
  ]
 }
