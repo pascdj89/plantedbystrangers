@@ -4036,6 +4036,64 @@
     "twoLeaves": true,
     "rot": 0.7373
    }
+  },
+  {
+   "n": 140,
+   "name": "Anerl",
+   "by": "@Aishath-u3x",
+   "day": 47,
+   "seed": "Anerl#UgxwE1WZBr6aOwXnt4J4AaABAg",
+   "cid": "UgxwE1WZBr6aOwXnt4J4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#C8A2E8",
+    "petalDark": "rgb(169,133,190)",
+    "petalLight": "rgb(219,195,240)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.0561,
+    "head": 0.3779,
+    "petals": 8,
+    "lean": 0.0004,
+    "phase": 0.997,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 3.394
+   }
+  },
+  {
+   "n": 141,
+   "name": "Azern",
+   "by": "@Aishath-u3x",
+   "day": 47,
+   "seed": "Azern#UgxwE1WZBr6aOwXnt4J4AaABAg~5",
+   "cid": "UgxwE1WZBr6aOwXnt4J4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#FFD166",
+    "petalDark": "rgb(212,170,89)",
+    "petalLight": "rgb(255,225,156)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.4724,
+    "head": 0.3709,
+    "petals": 9,
+    "lean": -0.0614,
+    "phase": 3.8446,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 6.2734
+   }
   }
  ]
 }
