@@ -2173,6 +2173,146 @@ function drawNightshade(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx, hy, r: Math.max(s * 0.24 * bloom, s * 0.1) };
 }
 
+// Honeysuckle (Lonicera periclymenum): a twining woody stem with pairs of oval leaves, and whorls of
+// long slender trumpets, pink outside and cream inside, each with a broad upper lip, one narrow lower
+// lip curling back and long stamens reaching out; closed pink buds in between (drawn 28.12.2026).
+function drawHoneysuckle(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.15, 0.85));
+  const d = sp.leafSide;
+  const at = (u) => [x + bend * u * u + Math.sin(u * Math.PI * 2.2) * s * 0.06 * d, y - stemH * u];
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  ctx.strokeStyle = '#7A6A48';
+  ctx.lineWidth = Math.max(1.3, s * 0.032);
+  ctx.beginPath();
+  for (let i = 0; i <= 26; i++) {
+    const [px, py] = at(i / 26);
+    if (i) ctx.lineTo(px, py);
+    else ctx.moveTo(px, py);
+  }
+  ctx.stroke();
+  const leafAt = (bx, by, a, L, col) => {
+    const w = L * 0.36;
+    ctx.save();
+    ctx.translate(bx, by);
+    ctx.rotate(a);
+    ctx.fillStyle = col;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.bezierCurveTo(L * 0.12, -w * 1.15, L * 0.72, -w * 1.2, L, 0);
+    ctx.bezierCurveTo(L * 0.72, w * 1.2, L * 0.12, w * 1.15, 0, 0);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(220,240,210,0.4)';
+    ctx.lineWidth = Math.max(0.7, s * 0.009);
+    ctx.beginPath();
+    ctx.moveTo(L * 0.05, 0);
+    ctx.lineTo(L * 0.9, 0);
+    ctx.stroke();
+    ctx.restore();
+  };
+  // leaves stand in opposite pairs
+  [[0.16, 0.36], [0.34, 0.38], [0.53, 0.36], [0.72, 0.32], [0.88, 0.25]].forEach(([u, len], i) => {
+    const k = clamp(lg * 1.6 - i * 0.12);
+    if (k <= 0) return;
+    const [bx, by] = at(u);
+    const lift = -0.3 - (i % 2) * 0.16;
+    const L = s * len * easeOutBack(k);
+    leafAt(bx, by, lift + sway * 0.5, L, i % 2 ? '#3F8F5C' : '#4FA36E');
+    leafAt(bx, by, Math.PI - lift + sway * 0.5, L, i % 2 ? '#357F50' : '#459763');
+  });
+  const pink = sp.center;
+  const trumpet = (cx, cy, a, L) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a);
+    const up = Math.cos(a) >= 0 ? -1 : 1; // the broad lip always points to the sky
+    const w = L * 0.055;
+    // stamens first, so the lips lie over their base
+    ctx.lineWidth = Math.max(0.7, L * 0.022);
+    [-0.13, -0.02, 0.09].forEach((q, i) => {
+      const ex = L * (1.2 + (i % 2) * 0.09);
+      const ey = q * L * 1.2;
+      ctx.strokeStyle = '#F6E3A8';
+      ctx.beginPath();
+      ctx.moveTo(L * 0.6, 0);
+      ctx.quadraticCurveTo(L * 0.92, q * L * 0.3, ex, ey);
+      ctx.stroke();
+      ctx.fillStyle = '#E9A52B';
+      ellipse(ctx, ex, ey, L * 0.04, L * 0.022, 0.5);
+      ctx.fill();
+    });
+    // tube, widening towards the mouth
+    const gr = ctx.createLinearGradient(0, 0, L * 0.75, 0);
+    gr.addColorStop(0, pink);
+    gr.addColorStop(0.6, mixColor(pink, sp.petal, 0.4));
+    gr.addColorStop(1, sp.petal);
+    ctx.fillStyle = gr;
+    ctx.beginPath();
+    ctx.moveTo(0, -w * 0.7);
+    ctx.quadraticCurveTo(L * 0.42, -w * 0.9, L * 0.7, -w * 2.1);
+    ctx.lineTo(L * 0.7, w * 2.1);
+    ctx.quadraticCurveTo(L * 0.42, w * 0.9, 0, w * 0.7);
+    ctx.closePath();
+    ctx.fill();
+    // broad upper lip, bent back
+    ctx.fillStyle = sp.petal;
+    ctx.beginPath();
+    ctx.moveTo(L * 0.6, up * w * 0.6);
+    ctx.bezierCurveTo(L * 0.8, up * w * 1.2, L * 1.02, up * L * 0.12, L * 0.98, up * L * 0.33);
+    ctx.bezierCurveTo(L * 0.92, up * L * 0.42, L * 0.8, up * L * 0.4, L * 0.76, up * L * 0.3);
+    ctx.bezierCurveTo(L * 0.74, up * L * 0.18, L * 0.68, up * L * 0.1, L * 0.6, up * w * 0.6);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(190,120,90,0.4)';
+    ctx.lineWidth = Math.max(0.6, L * 0.014);
+    ctx.stroke();
+    // narrow lower lip, curling under
+    ctx.strokeStyle = mixColor(sp.petal, '#E0B06A', 0.25);
+    ctx.lineWidth = Math.max(1, L * 0.085);
+    ctx.beginPath();
+    ctx.moveTo(L * 0.66, -up * w * 0.8);
+    ctx.quadraticCurveTo(L * 0.9, -up * L * 0.1, L * 0.82, -up * L * 0.27);
+    ctx.stroke();
+    ctx.restore();
+  };
+  const bud = (cx, cy, a, L) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a);
+    ctx.fillStyle = pink;
+    ctx.beginPath();
+    ctx.moveTo(0, -L * 0.03);
+    ctx.bezierCurveTo(L * 0.5, -L * 0.06, L * 0.75, -L * 0.14, L, 0);
+    ctx.bezierCurveTo(L * 0.75, L * 0.14, L * 0.5, L * 0.06, 0, L * 0.03);
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  };
+  const bloom = seg(g, 0.45, 1);
+  // [height on the stem, side offset, size, angles of the open trumpets, angles of the buds]
+  [[0.6, 1, 0.78, [-0.5, 0.15], [-1.0]],
+    [0.76, -1, 0.82, [Math.PI + 0.5, Math.PI - 0.15], [Math.PI + 1.0]],
+    [1, 0, 1, [Math.PI - 0.1, 0.1, Math.PI + 0.55, -0.55, -Math.PI / 2 - 0.42, -Math.PI / 2 + 0.42], [-Math.PI / 2, Math.PI + 0.25, -0.25]]].forEach(([u, side, sz, open, buds], c) => {
+    const [bx, by] = at(u);
+    const cx = bx + side * d * s * 0.05;
+    const flip = side && d < 0;
+    const turn = (a) => (flip ? Math.PI - a : a) + sway * 0.6;
+    const kc = clamp(bloom * 2 - c * 0.2);
+    if (kc <= 0) return;
+    buds.forEach((a) => bud(cx, by, turn(a), s * 0.27 * sz * easeOutBack(kc)));
+    open.forEach((a, i) => {
+      const k = clamp(bloom * 2.2 - c * 0.2 - i * 0.12);
+      if (k > 0) trumpet(cx, by, turn(a), s * 0.32 * sz * easeOutBack(k));
+    });
+    ctx.fillStyle = '#6FA05A';
+    ellipse(ctx, cx, by, s * 0.04 * sz, s * 0.035 * sz, 0);
+    ctx.fill();
+  });
+  const [hx, hy] = at(1);
+  return { hx, hy: hy - s * 0.12, r: Math.max(s * 0.27 * bloom, s * 0.1) };
+}
+
 // Silver vine (Actinidia polygama, the plant cats love): two stems twining around each other,
 // heart-shaped pointed leaves whose tips turn silver-white near the top, and white five-petalled
 // cup flowers with a ring of yellow stamens (drawn 24.12.2026).
@@ -2416,8 +2556,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine' || sp.type === 'nightshade') {
-    const draw = sp.type === 'nightshade' ? drawNightshade : sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine' || sp.type === 'nightshade' || sp.type === 'honeysuckle') {
+    const draw = sp.type === 'honeysuckle' ? drawHoneysuckle : sp.type === 'nightshade' ? drawNightshade : sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;
