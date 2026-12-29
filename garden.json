@@ -4268,6 +4268,64 @@
     "twoLeaves": true,
     "rot": 2.8317
    }
+  },
+  {
+   "n": 148,
+   "name": "Olivia",
+   "by": "@rodrigorodarte8003",
+   "day": 49,
+   "seed": "Olivia#Ugx4QTWdgbs60b2rb3l4AaABAg~4",
+   "cid": "Ugx4QTWdgbs60b2rb3l4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#F78FB3",
+    "petalDark": "rgb(206,118,149)",
+    "petalLight": "rgb(250,182,206)",
+    "center": "#FFD166",
+    "stem": "#2F7D4F",
+    "height": 1.3552,
+    "head": 0.3535,
+    "petals": 11,
+    "lean": -0.0251,
+    "phase": 5.2265,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.7235
+   }
+  },
+  {
+   "n": 149,
+   "name": "Lia",
+   "by": "@TimotiTimoti-t8e",
+   "day": 49,
+   "seed": "Lia#UgybYYKDT9hij5Fx2e54AaABAg",
+   "cid": "UgybYYKDT9hij5Fx2e54AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "alocasia",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "alocasia",
+    "petal": "#276347",
+    "petalDark": "rgb(43,84,65)",
+    "petalLight": "rgb(115,154,135)",
+    "center": "#D6EBC4",
+    "stem": "#3F9160",
+    "height": 1.1194,
+    "head": 0.3,
+    "petals": 9,
+    "lean": 0.0694,
+    "phase": 2.9054,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 3.5665
+   }
   }
  ]
 }

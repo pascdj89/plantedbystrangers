@@ -2173,6 +2173,105 @@ function drawNightshade(ctx, sp, x, y, s, g, stemH, bend, sway) {
   return { hx, hy, r: Math.max(s * 0.24 * bloom, s * 0.1) };
 }
 
+// Alocasia: arrow-shaped, dark glossy leaves with pale veins on long stalks from one base, and a
+// small aroid bloom (cream spathe around a pale spadix) in the middle (drawn 29.12.2026).
+function drawAlocasia(ctx, sp, x, y, s, g, stemH, bend, sway) {
+  const lg = easeOutCubic(seg(g, 0.1, 0.85));
+  const d = sp.leafSide;
+  // [sideways, height, leaf angle from straight down (outwards +), size]; the back ones come first
+  const leaves = [[0.08 * d, 1, 0.42 * d, 0.86], [-0.32, 0.84, -0.8, 0.88], [0.34, 0.78, 0.85, 0.88], [-0.36, 0.44, -1.15, 0.7], [0.36, 0.4, 1.2, 0.68]];
+  const stalk = (tx, ty, w, col) => {
+    ctx.strokeStyle = col;
+    ctx.lineWidth = Math.max(1.1, w);
+    ctx.beginPath();
+    ctx.moveTo(x, y);
+    ctx.quadraticCurveTo(x + (tx - x) * 0.25, y + (ty - y) * 0.65, tx, ty);
+    ctx.stroke();
+  };
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  let topY = y;
+  const leafAt = ([fx, fy, a, size], i) => {
+    const k = clamp(lg * 1.5 - i * 0.1);
+    if (k <= 0) return;
+    const tx = x + fx * s * lg + bend * fy + Math.sin(sway * 2 + i) * s * 0.012;
+    const ty = y - stemH * fy;
+    stalk(tx, ty, s * 0.028, i % 2 ? '#6E9B62' : '#7FAA6C');
+    const L = s * 0.46 * size * easeOutBack(k);
+    topY = Math.min(topY, ty - L * 0.3);
+    ctx.save();
+    ctx.translate(tx, ty);
+    ctx.rotate(Math.PI / 2 - a + sway * 0.6);
+    const outline = () => {
+      ctx.beginPath();
+      ctx.moveTo(L, 0);
+      ctx.bezierCurveTo(L * 0.72, -L * 0.13, L * 0.42, -L * 0.36, L * 0.02, -L * 0.36);
+      ctx.bezierCurveTo(-L * 0.2, -L * 0.36, -L * 0.38, -L * 0.28, -L * 0.44, -L * 0.17);
+      ctx.bezierCurveTo(-L * 0.3, -L * 0.1, -L * 0.12, -L * 0.07, 0, 0);
+      ctx.bezierCurveTo(-L * 0.12, L * 0.07, -L * 0.3, L * 0.1, -L * 0.44, L * 0.17);
+      ctx.bezierCurveTo(-L * 0.38, L * 0.28, -L * 0.2, L * 0.36, L * 0.02, L * 0.36);
+      ctx.bezierCurveTo(L * 0.42, L * 0.36, L * 0.72, L * 0.13, L, 0);
+      ctx.closePath();
+    };
+    const gr = ctx.createLinearGradient(0, -L * 0.36, 0, L * 0.36);
+    gr.addColorStop(0, mixColor(sp.petal, '#ffffff', 0.14));
+    gr.addColorStop(0.5, sp.petal);
+    gr.addColorStop(1, mixColor(sp.petal, '#0b2a1c', 0.22));
+    outline();
+    ctx.fillStyle = gr;
+    ctx.fill();
+    ctx.strokeStyle = mixColor(sp.petal, sp.center, 0.55);
+    ctx.lineWidth = Math.max(0.7, L * 0.022);
+    ctx.stroke();
+    // pale veins: the mid rib, one into each back lobe, and side veins
+    ctx.strokeStyle = sp.center;
+    ctx.lineWidth = Math.max(0.8, L * 0.034);
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.lineTo(L * 0.94, 0);
+    ctx.stroke();
+    ctx.lineWidth = Math.max(0.6, L * 0.02);
+    [-1, 1].forEach((q) => {
+      ctx.beginPath();
+      ctx.moveTo(0, 0);
+      ctx.quadraticCurveTo(-L * 0.16, q * L * 0.13, -L * 0.36, q * L * 0.19);
+      [[0.03, 0.02, 0.31], [0.2, 0.3, 0.27], [0.38, 0.52, 0.19], [0.56, 0.7, 0.115]].forEach(([u, ex, ey]) => {
+        ctx.moveTo(L * u, 0);
+        ctx.quadraticCurveTo(L * (u + 0.03), q * L * ey * 0.6, L * ex, q * L * ey);
+      });
+      ctx.stroke();
+    });
+    ctx.restore();
+  };
+  leaves.slice(0, 3).forEach(leafAt);
+  // the bloom, between the back and the front leaves
+  const bk = seg(g, 0.55, 1);
+  if (bk > 0) {
+    const bx = x - 0.07 * d * s + bend * 0.5;
+    const by = y - stemH * 0.5;
+    const B = s * 0.34 * easeOutBack(bk);
+    stalk(bx, by, s * 0.026, '#9CBF7E');
+    ctx.fillStyle = '#F4F3DC';
+    ctx.beginPath();
+    ctx.moveTo(bx, by + B * 0.06);
+    ctx.bezierCurveTo(bx - B * 0.34, by - B * 0.2, bx - B * 0.2, by - B * 0.75, bx + B * 0.05 * d, by - B * 1.1);
+    ctx.bezierCurveTo(bx + B * 0.26, by - B * 0.7, bx + B * 0.32, by - B * 0.2, bx, by + B * 0.06);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(130,160,100,0.55)';
+    ctx.lineWidth = Math.max(0.7, B * 0.025);
+    ctx.stroke();
+    ctx.strokeStyle = '#EBCB7A';
+    ctx.lineWidth = Math.max(1.2, B * 0.13);
+    ctx.beginPath();
+    ctx.moveTo(bx, by - B * 0.14);
+    ctx.lineTo(bx + B * 0.02 * d, by - B * 0.72);
+    ctx.stroke();
+  }
+  leaves.slice(3).forEach((l, i) => leafAt(l, i + 3));
+  return { hx: x + bend, hy: topY, r: Math.max(s * 0.2 * seg(g, 0.4, 1), s * 0.1) };
+}
+
 // Honeysuckle (Lonicera periclymenum): a twining woody stem with pairs of oval leaves, and whorls of
 // long slender trumpets, pink outside and cream inside, each with a broad upper lip, one narrow lower
 // lip curling back and long stamens reaching out; closed pink buds in between (drawn 28.12.2026).
@@ -2556,8 +2655,8 @@ function drawFlower(ctx, sp, x, y, s, g, t, opts = {}) {
     return { hx, hy, r };
   }
 
-  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine' || sp.type === 'nightshade' || sp.type === 'honeysuckle') {
-    const draw = sp.type === 'honeysuckle' ? drawHoneysuckle : sp.type === 'nightshade' ? drawNightshade : sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
+  if (sp.type === 'lavender' || sp.type === 'lilyvalley' || sp.type === 'gladiolus' || sp.type === 'orchid' || sp.type === 'catmint' || sp.type === 'poisonivy' || sp.type === 'silvervine' || sp.type === 'nightshade' || sp.type === 'honeysuckle' || sp.type === 'alocasia') {
+    const draw = sp.type === 'alocasia' ? drawAlocasia : sp.type === 'honeysuckle' ? drawHoneysuckle : sp.type === 'nightshade' ? drawNightshade : sp.type === 'silvervine' ? drawSilverVine : sp.type === 'poisonivy' ? drawPoisonIvy : sp.type === 'catmint' ? drawCatmint : sp.type === 'lavender' ? drawLavender : sp.type === 'lilyvalley' ? drawLilyValley : sp.type === 'orchid' ? drawOrchid : drawGladiolus;
     const head = draw(ctx, sp, x, y, s, g, stemH, bend, sway);
     ctx.restore();
     return head;
