@@ -4326,6 +4326,64 @@
     "twoLeaves": false,
     "rot": 3.5665
    }
+  },
+  {
+   "n": 150,
+   "name": "Kiera",
+   "by": "@yesitsmeri",
+   "day": 50,
+   "seed": "Kiera#UgyrxsOBGUB6eTQZGQx4AaABAg",
+   "cid": "UgyrxsOBGUB6eTQZGQx4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "rose",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "rose",
+    "petal": "#C9184A",
+    "petalDark": "rgb(170,26,67)",
+    "petalLight": "rgb(220,105,137)",
+    "center": "#FFD166",
+    "stem": "#3A8A57",
+    "height": 1.2045,
+    "head": 0.4363,
+    "petals": 8,
+    "lean": -0.0375,
+    "phase": 1.9683,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 6.1171
+   }
+  },
+  {
+   "n": 151,
+   "name": "sparrow",
+   "by": "@I_am_The_Snek",
+   "day": 50,
+   "seed": "sparrow#UgyS-XHKxE7fhpYR9bB4AaABAg",
+   "cid": "UgyS-XHKxE7fhpYR9bB4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "cosmos",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "cosmos",
+    "petal": "#7FD8F5",
+    "petalDark": "rgb(112,175,201)",
+    "petalLight": "rgb(172,230,249)",
+    "center": "#FFC233",
+    "stem": "#2C7048",
+    "height": 0.8572,
+    "head": 0.3159,
+    "petals": 8,
+    "lean": 0.0324,
+    "phase": 3.8479,
+    "leafSide": 1,
+    "twoLeaves": false,
+    "rot": 5.0013
+   }
   }
  ]
 }
