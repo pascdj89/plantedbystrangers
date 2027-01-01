@@ -4558,6 +4558,93 @@
     "twoLeaves": true,
     "rot": 4.4307
    }
+  },
+  {
+   "n": 158,
+   "name": "Arina",
+   "by": "@yesitsmeri",
+   "day": 52,
+   "seed": "Arina#UgxwBE7grNoQ8ukA8-V4AaABAg",
+   "cid": "UgxwBE7grNoQ8ukA8-V4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "iris",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "iris",
+    "petal": "#FFFFFF",
+    "petalDark": "rgb(212,206,208)",
+    "petalLight": "rgb(255,255,255)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.408,
+    "head": 0.4033,
+    "petals": 6,
+    "lean": -0.072,
+    "phase": 0.0364,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 3.0574
+   }
+  },
+  {
+   "n": 159,
+   "name": "Rina",
+   "by": "@yesitsmeri",
+   "day": 52,
+   "seed": "Rina#UgxwBE7grNoQ8ukA8-V4AaABAg",
+   "cid": "UgxwBE7grNoQ8ukA8-V4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "iris",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "iris",
+    "petal": "#F49AC1",
+    "petalDark": "rgb(203,127,160)",
+    "petalLight": "rgb(248,189,215)",
+    "center": "#FFD166",
+    "stem": "#2C7048",
+    "height": 1.3495,
+    "head": 0.4166,
+    "petals": 6,
+    "lean": -0.0597,
+    "phase": 1.1907,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 4.8449
+   }
+  },
+  {
+   "n": 160,
+   "name": "Pookie",
+   "by": "@miskeenservices5625",
+   "day": 52,
+   "seed": "pookie#UgyQVa26qEucNg7q-oF4AaABAg",
+   "cid": "UgyQVa26qEucNg7q-oF4AaABAg",
+   "reason": "she made me happy everyday",
+   "label": null,
+   "species": "lily",
+   "bed": "quiet",
+   "spec": {
+    "v": 1,
+    "type": "lily",
+    "petal": "#FFFFFF",
+    "petalDark": "rgb(212,206,208)",
+    "petalLight": "rgb(255,255,255)",
+    "center": "#FFD166",
+    "stem": "#3F9160",
+    "height": 1.527,
+    "head": 0.3803,
+    "petals": 6,
+    "lean": 0.031,
+    "phase": 0.8693,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 1.3442
+   }
   }
  ]
 }
