@@ -4645,6 +4645,64 @@
     "twoLeaves": true,
     "rot": 1.3442
    }
+  },
+  {
+   "n": 161,
+   "name": "Leila",
+   "by": "@yesitsmeri",
+   "day": 53,
+   "seed": "Leila#UgwWcWXZ4MyMtuHszyp4AaABAg",
+   "cid": "UgwWcWXZ4MyMtuHszyp4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "sunflower",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "sunflower",
+    "petal": "#FFC233",
+    "petalDark": "rgb(212,158,49)",
+    "petalLight": "rgb(255,215,122)",
+    "center": "#5A3A22",
+    "stem": "#2F7D4F",
+    "height": 1.6971,
+    "head": 0.4288,
+    "petals": 21,
+    "lean": 0.0681,
+    "phase": 4.9479,
+    "leafSide": 1,
+    "twoLeaves": true,
+    "rot": 4.5588
+   }
+  },
+  {
+   "n": 162,
+   "name": "Hecate",
+   "by": "@i.eat.beans.with.icecream",
+   "day": 53,
+   "seed": "Hecate#Ugy8z2igGhDm0s48W5F4AaABAg",
+   "cid": "Ugy8z2igGhDm0s48W5F4AaABAg",
+   "reason": null,
+   "label": null,
+   "species": "poppy",
+   "bed": "day",
+   "spec": {
+    "v": 1,
+    "type": "poppy",
+    "petal": "#FF7A45",
+    "petalDark": "rgb(212,102,63)",
+    "petalLight": "rgb(255,169,134)",
+    "center": "#2B2B2B",
+    "stem": "#3A8A57",
+    "height": 1.1761,
+    "head": 0.4354,
+    "petals": 5,
+    "lean": -0.0672,
+    "phase": 1.96,
+    "leafSide": -1,
+    "twoLeaves": true,
+    "rot": 3.4016
+   }
   }
  ]
 }
